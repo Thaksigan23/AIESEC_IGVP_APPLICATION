@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#037EF3" />
+      <stop offset="50%" stop-color="#0152a1" />
+      <stop offset="100%" stop-color="#081C36" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFC845" />
+      <stop offset="100%" stop-color="#F48924" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#f4f7fb" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="1100" fill="url(#bgGrad)" />
+
+  <!-- Geometric Decorative circles -->
+  <circle cx="750" cy="80" r="180" fill="#0CB9C1" opacity="0.15" />
+  <circle cx="50" cy="350" r="140" fill="#F48924" opacity="0.12" />
+  <circle cx="780" cy="880" r="220" fill="#FFC845" opacity="0.12" />
+
+  <!-- Top Brand Accent Bars -->
+  <rect x="0" y="0" width="266" height="8" fill="#F48924" />
+  <rect x="266" y="0" width="267" height="8" fill="#0CB9C1" />
+  <rect x="533" y="0" width="267" height="8" fill="#FFC845" />
+
+  <!-- Header Header -->
+  <g transform="translate(60, 60)">
+    <!-- AIESEC Logo text & icon -->
+    <rect x="0" y="0" width="36" height="36" rx="8" fill="#ffffff" />
+    <path d="M10 26 L18 10 L26 26 Z" fill="#037EF3" />
+    <circle cx="18" cy="18" r="3" fill="#ffffff" />
+    <text x="48" y="25" font-family="'Poppins', 'Inter', 'Segoe UI', sans-serif" font-weight="800" font-size="22" fill="#ffffff" letter-spacing="1">AIESEC <tspan font-weight="400" fill="#0CB9C1">in Vavuniya</tspan></text>
+    
+    <rect x="510" y="4" width="170" height="30" rx="15" fill="#ffffff" fill-opacity="0.15" stroke="#ffffff" stroke-width="1" stroke-opacity="0.3"/>
+    <text x="595" y="24" font-family="'Inter', sans-serif" font-weight="600" font-size="12" fill="#ffffff" text-anchor="middle">TERM 2026 / 2027</text>
+  </g>
+
+  <!-- Main Title Area -->
+  <g transform="translate(60, 150)">
+    <rect x="0" y="0" width="230" height="32" rx="6" fill="#F48924" />
+    <text x="115" y="21" font-family="'Inter', sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">OFFICIAL CALL FOR APPLICANTS</text>
+
+    <text x="0" y="85" font-family="'Poppins', 'Inter', sans-serif" font-weight="800" font-size="46" fill="#ffffff" line-height="1.1">
+      INITIATIVE GROUP
+    </text>
+    <text x="0" y="145" font-family="'Poppins', 'Inter', sans-serif" font-weight="900" font-size="52" fill="url(#goldGrad)">
+      VICE PRESIDENT
+    </text>
+    <text x="0" y="195" font-family="'Poppins', 'Inter', sans-serif" font-weight="700" font-size="34" fill="#ffffff">
+      ELECTIONS
+    </text>
+
+    <text x="0" y="240" font-family="'Inter', sans-serif" font-weight="400" font-size="18" fill="#E2E8F0">
+      Lead the transformation. Empower young leaders. Create lasting impact.
+    </text>
+  </g>
+
+  <!-- Center Card Area -->
+  <g transform="translate(60, 440)" filter="url(#dropShadow)">
+    <rect width="680" height="470" rx="20" fill="url(#cardGrad)" stroke="#ffffff" stroke-width="2" />
+    
+    <!-- Available Portfolios -->
+    <text x="40" y="50" font-family="'Poppins', sans-serif" font-weight="700" font-size="20" fill="#0A2540">
+      OPEN EXECUTIVE BOARD PORTFOLIOS:
+    </text>
+
+    <!-- Grid of Portfolios -->
+    <g transform="translate(40, 75)">
+      <!-- Item 1 -->
+      <rect x="0" y="0" width="285" height="56" rx="10" fill="#EBF4FE" stroke="#037EF3" stroke-width="1.2" />
+      <circle cx="28" cy="28" r="14" fill="#037EF3" />
+      <text x="28" y="33" font-family="'Inter', sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">VP</text>
+      <text x="54" y="28" font-family="'Poppins', sans-serif" font-weight="600" font-size="14" fill="#0A2540">Marketing &amp; Branding</text>
+      <text x="54" y="44" font-family="'Inter', sans-serif" font-size="11" fill="#64748B">Brand reach &amp; digital media</text>
+
+      <!-- Item 2 -->
+      <rect x="315" y="0" width="285" height="56" rx="10" fill="#FEF3EB" stroke="#F48924" stroke-width="1.2" />
+      <circle cx="343" cy="28" r="14" fill="#F48924" />
+      <text x="343" y="33" font-family="'Inter', sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">VP</text>
+      <text x="369" y="28" font-family="'Poppins', sans-serif" font-weight="600" font-size="14" fill="#0A2540">Finance &amp; Legal</text>
+      <text x="369" y="44" font-family="'Inter', sans-serif" font-size="11" fill="#64748B">Budgeting, governance &amp; audit</text>
+
+      <!-- Item 3 -->
+      <rect x="0" y="70" width="285" height="56" rx="10" fill="#E6FAF8" stroke="#0CB9C1" stroke-width="1.2" />
+      <circle cx="28" cy="98" r="14" fill="#0CB9C1" />
+      <text x="28" y="103" font-family="'Inter', sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">VP</text>
+      <text x="54" y="98" font-family="'Poppins', sans-serif" font-weight="600" font-size="14" fill="#0A2540">Business Development</text>
+      <text x="54" y="114" font-family="'Inter', sans-serif" font-size="11" fill="#64748B">Partnerships &amp; sponsorships</text>
+
+      <!-- Item 4 -->
+      <rect x="315" y="70" width="285" height="56" rx="10" fill="#FFFBEB" stroke="#FFC845" stroke-width="1.2" />
+      <circle cx="343" cy="98" r="14" fill="#EAB308" />
+      <text x="343" y="103" font-family="'Inter', sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">VP</text>
+      <text x="369" y="98" font-family="'Poppins', sans-serif" font-weight="600" font-size="14" fill="#0A2540">People Management</text>
+      <text x="369" y="114" font-family="'Inter', sans-serif" font-size="11" fill="#64748B">Membership growth &amp; culture</text>
+    </g>
+
+    <!-- Divider -->
+    <line x1="40" y1="230" x2="640" y2="230" stroke="#E2E8F0" stroke-width="1.5" />
+
+    <!-- Application Highlights / Key Dates -->
+    <g transform="translate(40, 260)">
+      <text x="0" y="0" font-family="'Poppins', sans-serif" font-weight="700" font-size="16" fill="#0A2540">KEY HIGHLIGHTS</text>
+      
+      <circle cx="10" cy="30" r="4" fill="#037EF3" />
+      <text x="25" y="34" font-family="'Inter', sans-serif" font-size="14" fill="#334155"><tspan font-weight="600">Application Guide:</tspan> Read booklet for criteria &amp; questions</text>
+
+      <circle cx="10" cy="62" r="4" fill="#037EF3" />
+      <text x="25" y="66" font-family="'Inter', sans-serif" font-size="14" fill="#334155"><tspan font-weight="600">Submission Form:</tspan> Available online via Google Forms</text>
+
+      <circle cx="10" cy="94" r="4" fill="#F48924" />
+      <text x="25" y="98" font-family="'Inter', sans-serif" font-size="14" fill="#C2410C"><tspan font-weight="700">Deadline:</tspan> Check live timer on official election page</text>
+    </g>
+
+    <!-- Scan to apply or CTA badge -->
+    <g transform="translate(480, 260)">
+      <rect x="0" y="0" width="160" height="150" rx="12" fill="#037EF3" />
+      <text x="80" y="45" font-family="'Poppins', sans-serif" font-weight="700" font-size="16" fill="#ffffff" text-anchor="middle">APPLY</text>
+      <text x="80" y="68" font-family="'Poppins', sans-serif" font-weight="700" font-size="16" fill="#FFC845" text-anchor="middle">ONLINE</text>
+      <rect x="25" y="85" width="110" height="36" rx="8" fill="#ffffff" />
+      <text x="80" y="108" font-family="'Inter', sans-serif" font-weight="700" font-size="12" fill="#037EF3" text-anchor="middle">VISIT LINK &gt;</text>
+      <text x="80" y="138" font-family="'Inter', sans-serif" font-size="10" fill="#E2E8F0" text-anchor="middle">Official Portal</text>
+    </g>
+  </g>
+
+  <!-- Footer Area -->
+  <g transform="translate(60, 970)">
+    <line x1="0" y1="0" x2="680" y2="0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" />
+    <text x="0" y="35" font-family="'Inter', sans-serif" font-size="13" fill="#E2E8F0">
+      Contact Election Committee: <tspan font-weight="600" fill="#FFC845">aiesec.vavuniya@aiesec.net</tspan>
+    </text>
+    <text x="680" y="35" font-family="'Inter', sans-serif" font-size="13" fill="#E2E8F0" text-anchor="end">
+      AIESEC in Vavuniya • Sri Lanka
+    </text>
+    <text x="0" y="65" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">
+      AIESEC is a global platform for young people to explore and develop their leadership potential.
+    </text>
+  </g>
+</svg>

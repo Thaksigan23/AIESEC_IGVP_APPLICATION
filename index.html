@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  
+  <!-- ===================================================================
+       CONFIGURATION: SEO & SOCIAL MEDIA SHARING (WhatsApp, FB, LinkedIn)
+       Customize the title, description, and production website URL below.
+       =================================================================== -->
+  <title>AIESEC in Vavuniya - Initiative Group Vice President (VP) Election Applications</title>
+  <meta name="description" content="Lead the Next Chapter of AIESEC in Vavuniya! Apply now for the Initiative Group Vice President (VP) Election. Access the application guide booklet and submit online." />
+  <meta name="keywords" content="AIESEC, AIESEC in Vavuniya, IGVP, Vice President Election, Youth Leadership, Sri Lanka, Student Leadership" />
+  <meta name="author" content="AIESEC in Vavuniya" />
+  <meta name="theme-color" content="#037EF3" />
+
+  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aiesec-vavuniya-igvp.netlify.app/" /> <!-- CHANGE TO YOUR DEPLOYED URL -->
+  <meta property="og:title" content="Lead the Next Chapter | AIESEC in Vavuniya VP Election Applications" />
+  <meta property="og:description" content="Applications are officially open for Initiative Group Vice President (VP) roles. Download the guide and submit your application before the deadline!" />
+  <meta property="og:image" content="assets/hero.jpg" /> <!-- PREVIEW IMAGE FOR WHATSAPP/SOCIAL SHARES -->
+  <meta property="og:image:alt" content="AIESEC in Vavuniya community - Initiative Group VP Elections" />
+  <meta property="og:site_name" content="AIESEC in Vavuniya" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AIESEC in Vavuniya - Initiative Group VP Elections" />
+  <meta name="twitter:description" content="Step up to lead youth leadership and impact in Vavuniya. Apply now!" />
+  <meta name="twitter:image" content="assets/hero.jpg" />
+
+  <!-- Google Fonts: Poppins, Inter, Cinzel (contact serif names) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Favicon intentionally omitted (no brand logo as tab icon) -->
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================================================================
+       1. STICKY NAVBAR
+       =================================================================== -->
+  <header class="navbar" id="top-navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand" aria-label="AIESEC in Vavuniya home">
+        <span class="brand-name">AIESEC</span><span class="brand-local"> in Vavuniya</span>
+      </a>
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#how-to-apply" class="nav-link">How to Apply</a></li>
+          <li><a href="#downloads-apply" class="nav-link">Guide</a></li>
+          <li><a href="#timeline" class="nav-link">Timeline</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-action">
+          <!-- CONFIG: Change form link in CONFIG.applicationFormUrl or directly here -->
+          <a href="#downloads-apply" class="btn btn-primary btn-sm nav-apply-btn">Apply Now</a>
+        </div>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         2. HERO - split: copy left, photo right
+         =================================================================== -->
+    <section class="hero-section" id="hero" aria-label="AIESEC in Vavuniya campaign hero">
+      <div class="hero-split">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Applications are open</p>
+
+          <h1 class="hero-title">
+            <span class="hero-title-line">AIESEC in Vavuniya</span>
+            <span class="hero-title-line">Lead the Next Chapter</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Applications are open for Initiative Group Vice President (VP) roles, Term 27.28.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg js-application-link">
+              <span>Apply Now</span>
+              <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+
+            <a href="assets/application-guide.pdf" download="AIESEC_Vavuniya_IGVP_Application_Guide.pdf" class="btn btn-hero-ghost btn-lg">
+              <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Download Guide</span>
+            </a>
+          </div>
+
+          <!-- Live deadline countdown (driven by script.js via #days/#hours/#minutes/#seconds) -->
+          <div class="hero-countdown" aria-label="Application deadline countdown">
+            <p class="hero-countdown-label">Time left to submit</p>
+
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="time-card">
+                <div class="time-digit" id="days">00</div>
+                <span class="time-label">Days</span>
+              </div>
+              <div class="time-separator" aria-hidden="true">:</div>
+              <div class="time-card">
+                <div class="time-digit" id="hours">00</div>
+                <span class="time-label">Hours</span>
+              </div>
+              <div class="time-separator" aria-hidden="true">:</div>
+              <div class="time-card">
+                <div class="time-digit" id="minutes">00</div>
+                <span class="time-label">Minutes</span>
+              </div>
+              <div class="time-separator" aria-hidden="true">:</div>
+              <div class="time-card">
+                <div class="time-digit" id="seconds">00</div>
+                <span class="time-label">Seconds</span>
+              </div>
+            </div>
+
+            <div class="applications-closed-banner" id="closed-message" hidden>
+              <div class="closed-icon" aria-hidden="true">⚠️</div>
+              <h3>Applications Are Now Closed</h3>
+              <p>
+                The deadline for Initiative Group VP applications has passed. Thank you to everyone who applied!
+                Please stay tuned for election updates.
+              </p>
+            </div>
+
+            <p class="countdown-deadline-note">
+              Deadline: <strong id="deadline-label-text">11 December 2026 at 23:59 (SLST / UTC+5:30)</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            class="hero-image"
+            src="assets/hero.jpg"
+            alt="AIESEC in Vavuniya members at Summer Induction"
+            width="1024"
+            height="576"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. HOW TO APPLY (3 SIMPLE STEPS)
+         =================================================================== -->
+    <section class="section steps-section" id="how-to-apply">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">Application Process</span>
+          <h2 class="section-title">How to Apply in 3 Simple Steps</h2>
+          <p class="section-subtitle">
+            Follow this clear roadmap to complete your candidacy submission successfully.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          
+          <!-- Step 1 -->
+          <div class="step-card reveal">
+            <div class="step-number" style="--step-accent: #037EF3;">01</div>
+            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+                <path d="M6 6h10"></path><path d="M6 10h10"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Read the Application Guide</h3>
+            <p class="step-desc">
+              Thoroughly review the VP booklet to understand each executive portfolio's scope, job descriptions, eligibility criteria, and deliverables.
+            </p>
+            <a href="assets/application-guide.pdf" download="AIESEC_Vavuniya_IGVP_Application_Guide.pdf" class="step-link">
+              <span>Download Guide</span> &rarr;
+            </a>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card reveal">
+            <div class="step-number" style="--step-accent: #037EF3;">02</div>
+            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Fill out Application Form</h3>
+            <p class="step-desc">
+              Answer the motivation and strategic questions thoughtfully. Prepare your CV and any requested portfolio proposals or video submission.
+            </p>
+            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="step-link js-application-link">
+              <span>Open Online Form</span> &rarr;
+            </a>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card reveal">
+            <div class="step-number" style="--step-accent: #037EF3;">03</div>
+            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </div>
+            <h3 class="step-title">Submit Before Deadline</h3>
+            <p class="step-desc">
+              Review your responses carefully and submit your application prior to the cutoff date. Keep an eye on your email for the interview schedule.
+            </p>
+            <a href="#timeline" class="step-link">
+              <span>View Key Dates</span> &rarr;
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. DOWNLOADS AND APPLY (SIDE BY SIDE CARDS)
+         =================================================================== -->
+    <section class="section downloads-section" id="downloads-apply">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="section-tag">Essential Resources</span>
+          <h2 class="section-title">Downloads &amp; Apply</h2>
+          <p class="section-subtitle">
+            Get the full candidate guide booklet and submit your official online application.
+          </p>
+        </div>
+
+        <div class="resources-grid">
+          
+          <!-- Card A: Application Guide -->
+          <div class="resource-card guide-card reveal">
+            <div class="resource-card-header">
+              <div class="resource-tag">Document</div>
+              <h3 class="resource-title">Application Guide</h3>
+              <p class="resource-desc">
+                Everything you need to know about the Initiative Group VP positions: portfolios, responsibilities, and selection criteria.
+              </p>
+            </div>
+
+            <!-- PDF Preview / Embed Container -->
+            <div class="pdf-preview-box">
+              <div class="pdf-preview-header">
+                <span class="pdf-file-badge">PDF • Official Booklet</span>
+                <a href="assets/application-guide.pdf" target="_blank" rel="noopener" class="pdf-fullscreen-btn" title="Open in new window">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  <span>Fullscreen</span>
+                </a>
+              </div>
+              
+              <!-- PDF Object / Embed -->
+              <div class="pdf-embed-wrapper">
+                <iframe src="assets/application-guide.pdf#toolbar=0&navpanes=0" class="pdf-iframe" title="Application Guide PDF Preview">
+                  <p>Your browser does not support embedded PDFs. Please download the file below.</p>
+                </iframe>
+              </div>
+            </div>
+
+            <div class="resource-card-actions">
+              <a href="assets/application-guide.pdf" download="AIESEC_Vavuniya_IGVP_Application_Guide.pdf" class="btn btn-primary btn-block">
+                <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download PDF Guide</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card B: Application Form -->
+          <div class="resource-card form-card reveal">
+            <div class="resource-card-header">
+              <div class="resource-tag">Online Form</div>
+              <h3 class="resource-title">Application Form</h3>
+              <p class="resource-desc">
+                Ready to take the leap? Fill out the candidate questionnaire, outline your visionary ideas, and attach your credentials.
+              </p>
+            </div>
+
+            <div class="form-instructions-box">
+              <h4 class="form-subheading">Before you begin:</h4>
+              <ul class="checklist">
+                <li>Estimated completion time: 20-30 minutes</li>
+                <li>Keep your updated CV/Resume ready in PDF format</li>
+                <li>Have your candidate vision statement or portfolio answers drafted</li>
+                <li>Ensure you submit before the countdown reaches zero</li>
+              </ul>
+            </div>
+
+            <div class="resource-card-actions">
+              <!-- CONFIG: Change form link in script.js CONFIG or directly in this href -->
+              <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-block js-application-link">
+                <span>Open Application Form</span>
+                <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </a>
+
+              <!-- Optional Google Form Embedded Iframe Toggle -->
+              <button type="button" class="btn btn-outline btn-block form-toggle-btn" id="toggle-embed-form-btn" aria-expanded="false" aria-controls="embedded-form-container">
+                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 12 12 14 14"></polyline></svg>
+                <span id="toggle-form-text">Preview Form on Page</span>
+              </button>
+            </div>
+
+            <!-- Embedded Google Form Container (Collapsible) -->
+            <div class="embedded-form-container" id="embedded-form-container" hidden>
+              <div class="embedded-form-header">
+                <span>Google Form Preview</span>
+                <small>Tip: For the smoothest experience, open the form in a new tab.</small>
+              </div>
+              <div class="embedded-form-frame-wrapper">
+                <!-- CONFIG: Paste your Google Form embed URL in the src attribute below -->
+                <iframe 
+                  id="google-form-iframe"
+                  src="about:blank" 
+                  data-src="https://docs.google.com/forms/d/e/1FAIpQLSe-PLACEHOLDER/viewform?embedded=true"
+                  width="100%" 
+                  height="650" 
+                  frameborder="0" 
+                  marginheight="0" 
+                  marginwidth="0" 
+                  title="AIESEC in Vavuniya IGVP Application Form">
+                  Loading application form…
+                </iframe>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. TIMELINE SECTION - horizontal IGVP recruitment timeline
+         =================================================================== -->
+    <section class="section timeline-section" id="timeline" aria-labelledby="timeline-heading">
+      <div class="container">
+
+        <div class="igvp-timeline reveal">
+          <header class="igvp-timeline-header">
+            <div class="igvp-timeline-mark" aria-hidden="true">
+              <span class="igvp-sq igvp-sq--dark"></span>
+              <span class="igvp-sq igvp-sq--accent"></span>
+            </div>
+            <span class="igvp-timeline-vrule" aria-hidden="true"></span>
+            <div class="igvp-timeline-titles">
+              <h2 id="timeline-heading" class="igvp-timeline-title">TIMELINE</h2>
+              <p class="igvp-timeline-subtitle">IGVP RECRUITMENT</p>
+            </div>
+          </header>
+
+          <div class="igvp-timeline-scroll" role="region" aria-label="December recruitment milestones" tabindex="0">
+            <div class="igvp-timeline-board">
+              <div class="igvp-axis" aria-hidden="true">
+                <span class="igvp-axis-seg igvp-axis-seg--1"></span>
+                <span class="igvp-axis-seg igvp-axis-seg--2"></span>
+                <span class="igvp-axis-seg igvp-axis-seg--3"></span>
+                <span class="igvp-axis-seg igvp-axis-seg--4"></span>
+              </div>
+
+              <p class="igvp-month">DECEMBER</p>
+
+              <ol class="igvp-timeline-nodes">
+                <li class="igvp-node igvp-node--up igvp-node--open" style="--node-color: #037EF3;">
+                  <span class="igvp-node-label">APPLICATION OPEN</span>
+                  <span class="igvp-node-stem" aria-hidden="true"></span>
+                  <span class="igvp-node-circle" aria-hidden="true">
+                    <span class="igvp-node-ring igvp-node-ring--bl"></span>
+                    <span class="igvp-node-date">5</span>
+                  </span>
+                  <span class="visually-hidden">5 December - Application Open</span>
+                </li>
+
+                <li class="igvp-node igvp-node--down igvp-node--closed igvp-node--alt" style="--node-color: #037EF3;">
+                  <span class="igvp-node-circle" aria-hidden="true">
+                    <span class="igvp-node-ring igvp-node-ring--tl"></span>
+                    <span class="igvp-node-date">11</span>
+                  </span>
+                  <span class="igvp-node-stem" aria-hidden="true"></span>
+                  <span class="igvp-node-label">APPLICATION CLOSED</span>
+                  <span class="visually-hidden">11 December - Application Closed</span>
+                </li>
+
+                <li class="igvp-node igvp-node--up igvp-node--interview" style="--node-color: #037EF3;">
+                  <span class="igvp-node-label">INTERVIEW</span>
+                  <span class="igvp-node-stem" aria-hidden="true"></span>
+                  <span class="igvp-node-circle" aria-hidden="true">
+                    <span class="igvp-node-ring igvp-node-ring--br"></span>
+                    <span class="igvp-node-date igvp-node-date--sm">23&amp;24</span>
+                  </span>
+                  <span class="visually-hidden">23 and 24 December - Interview</span>
+                </li>
+
+                <li class="igvp-node igvp-node--down igvp-node--announce igvp-node--alt" style="--node-color: #037EF3;">
+                  <span class="igvp-node-circle" aria-hidden="true">
+                    <span class="igvp-node-ring igvp-node-ring--tr"></span>
+                    <span class="igvp-node-date">25</span>
+                  </span>
+                  <span class="igvp-node-stem" aria-hidden="true"></span>
+                  <span class="igvp-node-label igvp-node-label--accent">NEW MB ANNOUNCEMENT</span>
+                  <span class="visually-hidden">25 December - New MB Announcement</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. CONTACT - IGP / IGP Elect row + Management Board grid
+         =================================================================== -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+
+      <div class="container contact-container">
+
+        <header class="lcvp-header reveal">
+          <span class="lcvp-rule" aria-hidden="true"></span>
+          <h2 id="contact-heading" class="lcvp-title">Contact Details</h2>
+          <span class="lcvp-rule" aria-hidden="true"></span>
+        </header>
+
+        <!-- Leadership: IGP + IGP Elect -->
+        <ul class="lcvp-grid lcvp-grid--leaders" aria-label="IGP leadership">
+          <li class="lcvp-card reveal">
+            <div class="lcvp-portrait">
+              <img src="assets/contact-6.jpg" alt="Sivaruban Thaksigan" width="182" height="182" loading="lazy" />
+            </div>
+            <div class="lcvp-meta">
+              <p class="lcvp-name">Sivaruban Thaksigan</p>
+              <p class="lcvp-role">IGP</p>
+              <a href="tel:+94750659944" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+94 75 065 9944</span>
+              </a>
+              <a href="mailto:sivarubanthaksigan@aiesec.net" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>sivarubanthaksigan@aiesec.net</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="lcvp-card reveal">
+            <div class="lcvp-portrait">
+              <img src="assets/contact-3.jpg" alt="Hiruni Munasinghe" width="182" height="182" loading="lazy" />
+            </div>
+            <div class="lcvp-meta">
+              <p class="lcvp-name">Hiruni Munasinghe</p>
+              <p class="lcvp-role">IGP Elect</p>
+              <a href="tel:+94715667214" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+94 71 566 7214</span>
+              </a>
+              <a href="mailto:Hirunimunasighe@aiesec.net" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>Hirunimunasighe@aiesec.net</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Management Board / IGVP Team -->
+        <header class="lcvp-subheader reveal">
+          <span class="lcvp-rule" aria-hidden="true"></span>
+          <h3 id="mb-heading" class="lcvp-subtitle">Management Board 26.27</h3>
+          <span class="lcvp-rule" aria-hidden="true"></span>
+        </header>
+
+        <ul class="lcvp-grid lcvp-grid--mb" aria-labelledby="mb-heading">
+          <li class="lcvp-card reveal">
+            <div class="lcvp-portrait">
+              <img src="assets/contact-1.jpg" alt="Mohamad Mushrif" width="182" height="182" loading="lazy" />
+            </div>
+            <div class="lcvp-meta">
+              <p class="lcvp-name">Mohamad Mushrif</p>
+              <p class="lcvp-role">IGVP-Fin and PD</p>
+              <a href="tel:+94716182361" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+94 71 618 2361</span>
+              </a>
+              <a href="mailto:mohamadmushrif@aiesec.net" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>mohamadmushrif@aiesec.net</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="lcvp-card reveal">
+            <div class="lcvp-portrait">
+              <img src="assets/contact-2.jpg" alt="Sundaralingam Hari Kishore" width="182" height="182" loading="lazy" />
+            </div>
+            <div class="lcvp-meta">
+              <p class="lcvp-name">Sundaralingam Hari Kishore</p>
+              <p class="lcvp-role">IGVP-MKT</p>
+              <a href="tel:+94765344378" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+94 76 534 4378</span>
+              </a>
+              <a href="mailto:kishoresh@aiesec.net" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>kishoresh@aiesec.net</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="lcvp-card reveal">
+            <div class="lcvp-portrait">
+              <img src="assets/contact-4.jpg" alt="Upeksha Weerasinghe" width="182" height="182" loading="lazy" />
+            </div>
+            <div class="lcvp-meta">
+              <p class="lcvp-name">Upeksha Weerasinghe</p>
+              <p class="lcvp-role">IGVP-oGV</p>
+              <a href="tel:+94703170619" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+94 70 317 0619</span>
+              </a>
+              <a href="mailto:upekshaweerasinghe@aiesec.net" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>upekshaweerasinghe@aiesec.net</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="lcvp-card reveal">
+            <div class="lcvp-portrait">
+              <img src="assets/contact-5.jpg" alt="Udari Nethmini" width="182" height="182" loading="lazy" />
+            </div>
+            <div class="lcvp-meta">
+              <p class="lcvp-name">Udari Nethmini</p>
+              <p class="lcvp-role">IGVP-PM</p>
+              <a href="tel:+94772271306" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+94 77 227 1306</span>
+              </a>
+              <a href="mailto:udarinethmini@aiesec.net" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>udarinethmini@aiesec.net</span>
+              </a>
+            </div>
+          </li>
+
+          <li class="lcvp-card reveal">
+            <div class="lcvp-portrait">
+              <img src="assets/contact-3.jpg" alt="Hiruni Munasinghe" width="182" height="182" loading="lazy" />
+            </div>
+            <div class="lcvp-meta">
+              <p class="lcvp-name">Hiruni Munasinghe</p>
+              <p class="lcvp-role">IGVP-oGT</p>
+              <a href="tel:+94715667214" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span>+94 71 566 7214</span>
+              </a>
+              <a href="mailto:Hirunimunasighe@aiesec.net" class="lcvp-contact-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>Hirunimunasighe@aiesec.net</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <div class="contact-cta reveal">
+          <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary js-application-link">
+            <span>Apply Now</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      
+      <div class="footer-brand">
+        <p class="footer-wordmark">
+          <span class="brand-name">AIESEC</span><span class="brand-local"> in Vavuniya</span>
+        </p>
+        <p class="footer-tagline">
+          Empowering young leaders to explore and develop their leadership potential.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p class="copyright-text">
+          &copy; 2026 AIESEC in Vavuniya. All rights reserved.
+        </p>
+        <a href="#hero" class="back-to-top" aria-label="Back to top">
+          <span>Back to Top</span> &uarr;
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript Script -->
+  <script src="script.js"></script>
+</body>
+</html>
