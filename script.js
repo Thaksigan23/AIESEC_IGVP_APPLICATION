@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCountdownTimer();
   initMobileNavigation();
   initFormEmbedToggle();
+  initMobileStickyApply();
   initScrollAnimations();
   initStickyNavbar();
 });
@@ -154,34 +155,205 @@ function initMobileNavigation() {
 }
 
 /**
- * 4. Embedded Google Form Toggle (Optional on-page preview)
+ * 4. Embedded Google Form Toggle + loading / empty / error fallback
  */
 function initFormEmbedToggle() {
   const toggleBtn = document.getElementById("toggle-embed-form-btn");
   const formContainer = document.getElementById("embedded-form-container");
   const formIframe = document.getElementById("google-form-iframe");
   const toggleText = document.getElementById("toggle-form-text");
+  const frameWrapper = document.getElementById("embedded-form-frame-wrapper");
+  const loadingEl = document.getElementById("form-embed-loading");
+  const fallbackEl = document.getElementById("form-embed-fallback");
 
   if (!toggleBtn || !formContainer || !formIframe) return;
+
+  let loadWatchdog = null;
+  let hasShownFallback = false;
+
+  function setEmbedState(state) {
+    if (!frameWrapper) return;
+    frameWrapper.classList.toggle("is-loading", state === "loading");
+    frameWrapper.classList.toggle("is-fallback", state === "fallback");
+    if (loadingEl) loadingEl.hidden = state !== "loading";
+    if (fallbackEl) fallbackEl.hidden = state !== "fallback";
+  }
+
+  function showFormFallback() {
+    if (hasShownFallback) return;
+    hasShownFallback = true;
+    if (loadWatchdog) {
+      clearTimeout(loadWatchdog);
+      loadWatchdog = null;
+    }
+    setEmbedState("fallback");
+  }
+
+  function startFormLoadWatch() {
+    hasShownFallback = false;
+    setEmbedState("loading");
+
+    if (loadWatchdog) clearTimeout(loadWatchdog);
+    // Google Forms often blocks cross-origin inspection; treat long loads / blank frames as failure.
+    loadWatchdog = setTimeout(() => {
+      showFormFallback();
+    }, 8000);
+  }
+
+  formIframe.addEventListener("load", () => {
+    if (formContainer.hidden) return;
+
+    // about:blank or empty embed URL → show fallback
+    const src = formIframe.getAttribute("src") || "";
+    const embedUrl = CONFIG.googleFormEmbedUrl || formIframe.dataset.src || "";
+    const looksPlaceholder = /PLACEHOLDER/i.test(embedUrl) || !embedUrl || src === "about:blank";
+
+    if (looksPlaceholder) {
+      showFormFallback();
+      return;
+    }
+
+    if (loadWatchdog) {
+      clearTimeout(loadWatchdog);
+      loadWatchdog = null;
+    }
+    setEmbedState("ready");
+  });
+
+  formIframe.addEventListener("error", () => {
+    showFormFallback();
+  });
 
   toggleBtn.addEventListener("click", () => {
     const isHidden = formContainer.hidden;
 
     if (isHidden) {
-      // Lazy load iframe on first open
-      if (!formIframe.src || formIframe.src === "about:blank") {
-        formIframe.src = CONFIG.googleFormEmbedUrl || formIframe.dataset.src;
-      }
+      const embedUrl = CONFIG.googleFormEmbedUrl || formIframe.dataset.src || "";
+      const looksPlaceholder = /PLACEHOLDER/i.test(embedUrl) || !embedUrl;
+
       formContainer.hidden = false;
       toggleBtn.setAttribute("aria-expanded", "true");
       if (toggleText) toggleText.textContent = "Hide Form Preview";
+
+      if (looksPlaceholder) {
+        showFormFallback();
+      } else {
+        startFormLoadWatch();
+        if (!formIframe.src || formIframe.src === "about:blank" || formIframe.src !== embedUrl) {
+          formIframe.src = embedUrl;
+        } else {
+          // Already loaded previously
+          if (loadWatchdog) clearTimeout(loadWatchdog);
+          setEmbedState("ready");
+        }
+      }
+
       formContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } else {
       formContainer.hidden = true;
       toggleBtn.setAttribute("aria-expanded", "false");
       if (toggleText) toggleText.textContent = "Preview Form on Page";
+      if (loadWatchdog) {
+        clearTimeout(loadWatchdog);
+        loadWatchdog = null;
+      }
     }
   });
+}
+
+/**
+ * 5. Mobile sticky Apply Now bar — after scroll, hide near footer / while pressing Apply
+ */
+function initMobileStickyApply() {
+  const bar = document.getElementById("mobile-sticky-apply");
+  const stickyBtn = document.getElementById("mobile-sticky-apply-btn");
+  const footer = document.querySelector(".site-footer");
+  const heroApply = document.querySelector(".hero-actions .js-application-link");
+
+  if (!bar) return;
+
+  const mq = window.matchMedia("(max-width: 767px)");
+  let hideUntil = 0;
+  let ticking = false;
+
+  function isMobile() {
+    return mq.matches;
+  }
+
+  function setVisible(show) {
+    if (!isMobile()) {
+      bar.hidden = true;
+      bar.classList.remove("is-visible");
+      document.body.classList.remove("has-mobile-sticky-apply");
+      return;
+    }
+
+    bar.hidden = false;
+    bar.classList.toggle("is-visible", show);
+    document.body.classList.toggle("has-mobile-sticky-apply", show);
+  }
+
+  function updateStickyApply() {
+    ticking = false;
+    if (!isMobile()) {
+      setVisible(false);
+      return;
+    }
+
+    if (Date.now() < hideUntil) {
+      setVisible(false);
+      return;
+    }
+
+    const scrollY = window.scrollY || window.pageYOffset;
+    const pastHero = scrollY > Math.min(window.innerHeight * 0.45, 320);
+
+    let nearFooter = false;
+    if (footer) {
+      const footerTop = footer.getBoundingClientRect().top;
+      nearFooter = footerTop < window.innerHeight - 48;
+    }
+
+    // Also hide while primary hero Apply is still in view
+    let heroApplyVisible = false;
+    if (heroApply) {
+      const rect = heroApply.getBoundingClientRect();
+      heroApplyVisible = rect.bottom > 0 && rect.top < window.innerHeight * 0.85;
+    }
+
+    setVisible(pastHero && !nearFooter && !heroApplyVisible);
+  }
+
+  function onScrollOrResize() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateStickyApply);
+  }
+
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", onScrollOrResize, { passive: true });
+  if (typeof mq.addEventListener === "function") {
+    mq.addEventListener("change", onScrollOrResize);
+  } else if (typeof mq.addListener === "function") {
+    mq.addListener(onScrollOrResize);
+  }
+
+  // Temporarily hide when user engages any Apply link (including the sticky one)
+  document.querySelectorAll(".js-application-link").forEach((link) => {
+    link.addEventListener("pointerdown", () => {
+      hideUntil = Date.now() + 2500;
+      setVisible(false);
+    });
+  });
+
+  if (stickyBtn) {
+    stickyBtn.addEventListener("click", () => {
+      hideUntil = Date.now() + 2500;
+      setVisible(false);
+    });
+  }
+
+  updateStickyApply();
 }
 
 /**

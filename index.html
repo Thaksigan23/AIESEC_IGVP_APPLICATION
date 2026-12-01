@@ -150,7 +150,9 @@
             alt="AIESEC in Vavuniya members at Summer Induction"
             width="1024"
             height="576"
+            loading="eager"
             fetchpriority="high"
+            decoding="async"
           />
         </div>
       </div>
@@ -257,21 +259,27 @@
               </p>
             </div>
 
-            <!-- PDF Preview / Embed Container -->
+            <!-- PDF Preview / Embed Container (desktop). Mobile: download-only (iframe PDF embeds are unreliable). -->
             <div class="pdf-preview-box">
-              <div class="pdf-preview-header">
+              <div class="pdf-preview-header pdf-preview-desktop">
                 <span class="pdf-file-badge">PDF • Official Booklet</span>
                 <a href="assets/application-guide.pdf" target="_blank" rel="noopener" class="pdf-fullscreen-btn" title="Open in new window">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                   <span>Fullscreen</span>
                 </a>
               </div>
-              
-              <!-- PDF Object / Embed -->
-              <div class="pdf-embed-wrapper">
-                <iframe src="assets/application-guide.pdf#toolbar=0&navpanes=0" class="pdf-iframe" title="Application Guide PDF Preview">
+
+              <div class="pdf-embed-wrapper pdf-preview-desktop">
+                <iframe src="assets/application-guide.pdf#toolbar=0&navpanes=0" class="pdf-iframe" title="Application Guide PDF Preview" loading="lazy">
                   <p>Your browser does not support embedded PDFs. Please download the file below.</p>
                 </iframe>
+              </div>
+
+              <div class="pdf-mobile-fallback" aria-hidden="false">
+                <span class="pdf-file-badge">PDF • Official Booklet</span>
+                <p class="pdf-mobile-fallback-text">
+                  Preview is best on larger screens. Download the guide to read it on your phone.
+                </p>
               </div>
             </div>
 
@@ -323,17 +331,29 @@
                 <span>Google Form Preview</span>
                 <small>Tip: For the smoothest experience, open the form in a new tab.</small>
               </div>
-              <div class="embedded-form-frame-wrapper">
+              <div class="embedded-form-frame-wrapper" id="embedded-form-frame-wrapper">
+                <div class="form-embed-status" id="form-embed-loading" hidden>
+                  <p>Loading application form…</p>
+                </div>
+                <div class="form-embed-fallback" id="form-embed-fallback" hidden>
+                  <p class="form-embed-fallback-title">Form preview unavailable</p>
+                  <p class="form-embed-fallback-text">
+                    The embedded form could not load in this browser. Open it in a new tab to continue your application.
+                  </p>
+                  <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary js-application-link form-embed-fallback-link">
+                    <span>Open Application Form</span>
+                  </a>
+                </div>
                 <!-- CONFIG: Paste your Google Form embed URL in the src attribute below -->
-                <iframe 
+                <iframe
                   id="google-form-iframe"
-                  src="about:blank" 
+                  src="about:blank"
                   data-src="https://docs.google.com/forms/d/e/1FAIpQLSe-PLACEHOLDER/viewform?embedded=true"
-                  width="100%" 
-                  height="650" 
-                  frameborder="0" 
-                  marginheight="0" 
-                  marginwidth="0" 
+                  width="100%"
+                  height="650"
+                  frameborder="0"
+                  marginheight="0"
+                  marginwidth="0"
                   title="AIESEC in Vavuniya IGVP Application Form">
                   Loading application form…
                 </iframe>
@@ -442,7 +462,7 @@
         <ul class="lcvp-grid lcvp-grid--leaders" aria-label="IGP leadership">
           <li class="lcvp-card reveal">
             <div class="lcvp-portrait">
-              <img src="assets/contact-6.jpg" alt="Sivaruban Thaksigan" width="182" height="182" loading="lazy" />
+              <img src="assets/contact-6.jpg" alt="Sivaruban Thaksigan" width="182" height="182" loading="lazy" decoding="async" />
             </div>
             <div class="lcvp-meta">
               <p class="lcvp-name">Sivaruban Thaksigan</p>
@@ -460,7 +480,7 @@
 
           <li class="lcvp-card reveal">
             <div class="lcvp-portrait">
-              <img src="assets/contact-3.jpg" alt="Hiruni Munasinghe" width="182" height="182" loading="lazy" />
+              <img src="assets/contact-3.jpg" alt="Hiruni Munasinghe" width="182" height="182" loading="lazy" decoding="async" />
             </div>
             <div class="lcvp-meta">
               <p class="lcvp-name">Hiruni Munasinghe</p>
@@ -487,7 +507,7 @@
         <ul class="lcvp-grid lcvp-grid--mb" aria-labelledby="mb-heading">
           <li class="lcvp-card reveal">
             <div class="lcvp-portrait">
-              <img src="assets/contact-1.jpg" alt="Mohamad Mushrif" width="182" height="182" loading="lazy" />
+              <img src="assets/contact-1.jpg" alt="Mohamad Mushrif" width="182" height="182" loading="lazy" decoding="async" />
             </div>
             <div class="lcvp-meta">
               <p class="lcvp-name">Mohamad Mushrif</p>
@@ -505,7 +525,7 @@
 
           <li class="lcvp-card reveal">
             <div class="lcvp-portrait">
-              <img src="assets/contact-2.jpg" alt="Sundaralingam Hari Kishore" width="182" height="182" loading="lazy" />
+              <img src="assets/contact-2.jpg" alt="Sundaralingam Hari Kishore" width="182" height="182" loading="lazy" decoding="async" />
             </div>
             <div class="lcvp-meta">
               <p class="lcvp-name">Sundaralingam Hari Kishore</p>
@@ -523,7 +543,7 @@
 
           <li class="lcvp-card reveal">
             <div class="lcvp-portrait">
-              <img src="assets/contact-4.jpg" alt="Upeksha Weerasinghe" width="182" height="182" loading="lazy" />
+              <img src="assets/contact-4.jpg" alt="Upeksha Weerasinghe" width="182" height="182" loading="lazy" decoding="async" />
             </div>
             <div class="lcvp-meta">
               <p class="lcvp-name">Upeksha Weerasinghe</p>
@@ -541,7 +561,7 @@
 
           <li class="lcvp-card reveal">
             <div class="lcvp-portrait">
-              <img src="assets/contact-5.jpg" alt="Udari Nethmini" width="182" height="182" loading="lazy" />
+              <img src="assets/contact-5.jpg" alt="Udari Nethmini" width="182" height="182" loading="lazy" decoding="async" />
             </div>
             <div class="lcvp-meta">
               <p class="lcvp-name">Udari Nethmini</p>
@@ -559,7 +579,7 @@
 
           <li class="lcvp-card reveal">
             <div class="lcvp-portrait">
-              <img src="assets/contact-3.jpg" alt="Hiruni Munasinghe" width="182" height="182" loading="lazy" />
+              <img src="assets/contact-3.jpg" alt="Hiruni Munasinghe" width="182" height="182" loading="lazy" decoding="async" />
             </div>
             <div class="lcvp-meta">
               <p class="lcvp-name">Hiruni Munasinghe</p>
@@ -614,6 +634,14 @@
       </div>
     </div>
   </footer>
+
+  <!-- Mobile sticky Apply CTA (shown after scroll; hidden near footer) -->
+  <div class="mobile-sticky-apply" id="mobile-sticky-apply" hidden>
+    <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary js-application-link mobile-sticky-apply-btn" id="mobile-sticky-apply-btn">
+      <span>Apply Now</span>
+      <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+    </a>
+  </div>
 
   <!-- Main JavaScript Script -->
   <script src="script.js"></script>
