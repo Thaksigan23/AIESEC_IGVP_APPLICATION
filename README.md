@@ -45,13 +45,11 @@ aiesec_igvp/
    - *Step 1: Read the Application Guide*
    - *Step 2: Fill out the Application Form*
    - *Step 3: Submit before the Deadline*
-5. **Downloads & Apply**: Side-by-side cards:
-   - *Application Guide*: PDF embed/preview and *Download PDF* button.
-   - *Application Form*: *Open Application Form* button (opens in new tab) + optional collapsible on-page Google Form preview.
-6. **Timeline**: Clean milestone timeline (Applications Open, Deadline, Candidate Interviews, Results Announcement) with an active pulse indicator.
-7. **Countdown Timer**: Real-time countdown to the application deadline configured in Sri Lanka Standard Time (UTC+5:30). Automatically displays *"Applications Are Now Closed"* once the cutoff arrives.
-8. **FAQ**: 4 interactive collapsible questions (eligibility, VP role responsibilities, selection process, and contact assistance).
-9. **Contact & Footer**: Direct phone/WhatsApp, email, location, social links (Instagram, Facebook, LinkedIn), and copyright text `© 2026 AIESEC in Vavuniya`.
+5. **Application Guide**: PDF embed/preview and *Download PDF* button.
+6. **IGVP Application Form** (`#application-form`): Branded Term 27.28 intro + live Google Form embed (file uploads via Drive) and new-tab fallback.
+7. **Timeline**: Clean milestone timeline (Applications Open, Deadline, Candidate Interviews, Results Announcement) with an active pulse indicator.
+8. **Countdown Timer**: Real-time countdown to the application deadline configured in Sri Lanka Standard Time (UTC+5:30). Automatically displays *"Applications Are Now Closed"* once the cutoff arrives.
+9. **Contact & Footer**: Direct phone/WhatsApp, email, location, and copyright text `© 2026 AIESEC in Vavuniya`.
 
 ---
 
@@ -65,34 +63,28 @@ Open `script.js` and locate the `CONFIG` object at the very top:
 
 ```javascript
 const CONFIG = {
-  // 1. Paste your real Google Form or application link:
-  applicationFormUrl: "https://forms.google.com/your-real-form-id",
+  // Apply buttons scroll to the on-page form section:
+  applicationFormUrl: "#application-form",
 
-  // 2. (Optional) Paste your Google Form embed URL:
-  googleFormEmbedUrl: "https://docs.google.com/forms/d/e/.../viewform?embedded=true",
+  // Full Google Form (new-tab / fallback):
+  googleFormUrl:
+    "https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform",
 
-  // 3. Application deadline in Sri Lanka time (UTC+5:30):
-  // Format: YYYY-MM-DDTHH:mm:ss+05:30
-  deadlineDate: "2026-12-10T23:59:59+05:30",
+  // Embedded iframe (same form + ?embedded=true):
+  googleFormEmbedUrl:
+    "https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform?embedded=true",
 
-  // 4. Human-readable text label for the deadline:
-  deadlineLabel: "10 December 2026 at 23:59 (SLST / UTC+5:30)",
+  // Application deadline in Sri Lanka time (UTC+5:30):
+  deadlineDate: "2026-12-11T23:59:59+05:30",
+  deadlineLabel: "11 December 2026 at 23:59 (SLST / UTC+5:30)",
 
-  // 5. Contact phone & email:
   contactEmail: "aiesec.vavuniya@aiesec.net",
   contactPhone: "+94771234567",
-  contactPhoneDisplay: "+94 77 123 4567",
-
-  // 6. Social links:
-  socialLinks: {
-    instagram: "https://instagram.com/aiesecinvavuniya",
-    facebook: "https://facebook.com/aiesecinvavuniya",
-    linkedin: "https://linkedin.com/company/aiesec-in-vavuniya"
-  }
+  contactPhoneDisplay: "+94 77 123 4567"
 };
 ```
 
-> **Note:** Changing `applicationFormUrl` in `script.js` automatically updates all *"Apply Now"* buttons across the entire website!
+> **Note:** Apply CTAs use `#application-form`. Links with `.js-google-form-external` open the real Google Form in a new tab (needed for Drive file uploads if the embed is blocked).
 
 ### 2. Replace Poster, PDF, and Logo (in `assets/`)
 

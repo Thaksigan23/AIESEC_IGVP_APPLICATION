@@ -1111,25 +1111,119 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: auto;
 }
 
-/* Embedded Form Iframe Dropdown */
-.embedded-form-container {
-  margin-top: 1.5rem;
+/* Single-column guide card */
+.resources-grid--single {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .resources-grid--single {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================================================================
+   APPLICATION FORM (branded intro + Google Form embed)
+   =================================================================== */
+.application-form-section {
+  background: linear-gradient(180deg, var(--color-primary-light) 0%, #FFFFFF 42%);
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: 5.5rem;
+}
+
+.app-form-shell {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.app-form-intro {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.app-form-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  color: var(--color-text-dark);
+  letter-spacing: -0.02em;
+  margin: 0.35rem 0 0.85rem;
+}
+
+.app-form-lead {
+  margin: 0 auto;
+  max-width: 54ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.app-form-lead strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.app-form-prep {
+  background: #FFFFFF;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
+  padding: 1.35rem 1.35rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.app-form-checklist {
+  margin-bottom: 1rem;
+}
+
+.req-mark {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.opt-mark {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.85em;
+}
+
+.app-form-note {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Embedded Form Iframe */
+.embedded-form-container {
+  margin-top: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
   overflow: hidden;
   background-color: #FFFFFF;
-  box-shadow: var(--shadow-sm);
-  animation: fadeIn 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.app-form-embed .embedded-form-header {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-bottom: none;
+}
+
+.app-form-embed .embedded-form-header small {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .embedded-form-header {
-  padding: 0.6rem 1rem;
+  padding: 0.75rem 1.1rem;
   background-color: #FFFFFF;
   border-bottom: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  font-size: 0.85rem;
-  font-weight: 600;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .embedded-form-header small {
@@ -1141,9 +1235,32 @@ h1, h2, h3, h4, h5, h6 {
 .embedded-form-frame-wrapper {
   position: relative;
   width: 100%;
-  max-height: 650px;
-  overflow-y: auto;
-  min-height: 200px;
+  min-height: 720px;
+  max-height: none;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.embedded-form-frame-wrapper #google-form-iframe {
+  display: block;
+  width: 100%;
+  min-height: 1200px;
+  border: 0;
+  background: #FFFFFF;
+}
+
+@media (max-width: 559px) {
+  .embedded-form-frame-wrapper {
+    min-height: 640px;
+  }
+
+  .embedded-form-frame-wrapper #google-form-iframe {
+    min-height: 980px;
+  }
+
+  .app-form-prep {
+    padding: 1.15rem 1rem 1.25rem;
+  }
 }
 
 .form-embed-status,

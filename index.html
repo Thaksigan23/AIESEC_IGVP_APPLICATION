@@ -57,12 +57,12 @@
         <ul class="nav-list">
           <li><a href="#how-to-apply" class="nav-link">How to Apply</a></li>
           <li><a href="#downloads-apply" class="nav-link">Guide</a></li>
+          <li><a href="#application-form" class="nav-link">Application</a></li>
           <li><a href="#timeline" class="nav-link">Timeline</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
         <div class="nav-action">
-          <!-- CONFIG: Change form link in CONFIG.applicationFormUrl or directly here -->
-          <a href="#downloads-apply" class="btn btn-primary btn-sm nav-apply-btn">Apply Now</a>
+          <a href="#application-form" class="btn btn-primary btn-sm nav-apply-btn js-application-link">Apply Now</a>
         </div>
       </nav>
 
@@ -94,7 +94,7 @@
           </p>
 
           <div class="hero-actions">
-            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg js-application-link">
+            <a href="#application-form" class="btn btn-primary btn-lg js-application-link">
               <span>Apply Now</span>
               <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </a>
@@ -206,9 +206,9 @@
             </div>
             <h3 class="step-title">Fill out Application Form</h3>
             <p class="step-desc">
-              Answer the motivation and strategic questions thoughtfully. Prepare your CV and any requested portfolio proposals or video submission.
+              Complete the online form: choose your VP portfolio, confirm your commitment, and upload your questionnaire PDF, optional presentation, and professional photo.
             </p>
-            <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="step-link js-application-link">
+            <a href="#application-form" class="step-link js-application-link">
               <span>Open Online Form</span> &rarr;
             </a>
           </div>
@@ -237,32 +237,29 @@
     </section>
 
     <!-- ===================================================================
-         5. DOWNLOADS AND APPLY (SIDE BY SIDE CARDS)
+         5. DOWNLOADS (GUIDE)
          =================================================================== -->
     <section class="section downloads-section" id="downloads-apply">
       <div class="container">
-        
+
         <div class="section-header reveal">
           <span class="section-tag">Essential Resources</span>
-          <h2 class="section-title">Downloads &amp; Apply</h2>
+          <h2 class="section-title">Application Guide</h2>
           <p class="section-subtitle">
-            Get the full candidate guide booklet and submit your official online application.
+            Download the candidate booklet, then continue to the official application form below.
           </p>
         </div>
 
-        <div class="resources-grid">
-          
-          <!-- Card A: Application Guide -->
+        <div class="resources-grid resources-grid--single">
           <div class="resource-card guide-card reveal">
             <div class="resource-card-header">
               <div class="resource-tag">Document</div>
-              <h3 class="resource-title">Application Guide</h3>
+              <h3 class="resource-title">Candidate Guide Booklet</h3>
               <p class="resource-desc">
                 Everything you need to know about the Initiative Group VP positions: portfolios, responsibilities, and selection criteria.
               </p>
             </div>
 
-            <!-- PDF Preview / Embed Container (desktop). Mobile: download-only (iframe PDF embeds are unreliable). -->
             <div class="pdf-preview-box">
               <div class="pdf-preview-header pdf-preview-desktop">
                 <span class="pdf-file-badge">PDF • Official Booklet</span>
@@ -291,80 +288,95 @@
                 <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 <span>Download PDF Guide</span>
               </a>
-            </div>
-          </div>
-
-          <!-- Card B: Application Form -->
-          <div class="resource-card form-card reveal">
-            <div class="resource-card-header">
-              <div class="resource-tag">Online Form</div>
-              <h3 class="resource-title">Application Form</h3>
-              <p class="resource-desc">
-                Ready to take the leap? Fill out the candidate questionnaire, outline your visionary ideas, and attach your credentials.
-              </p>
-            </div>
-
-            <div class="form-instructions-box">
-              <h4 class="form-subheading">Before you begin:</h4>
-              <ul class="checklist">
-                <li>Estimated completion time: 20-30 minutes</li>
-                <li>Keep your updated CV/Resume ready in PDF format</li>
-                <li>Have your candidate vision statement or portfolio answers drafted</li>
-                <li>Ensure you submit before the countdown reaches zero</li>
-              </ul>
-            </div>
-
-            <div class="resource-card-actions">
-              <!-- CONFIG: Change form link in script.js CONFIG or directly in this href -->
-              <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-block js-application-link">
-                <span>Open Application Form</span>
-                <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              <a href="#application-form" class="btn btn-outline btn-block js-application-link">
+                <span>Continue to Application Form</span>
               </a>
-
-              <!-- Optional Google Form Embedded Iframe Toggle -->
-              <button type="button" class="btn btn-outline btn-block form-toggle-btn" id="toggle-embed-form-btn" aria-expanded="false" aria-controls="embedded-form-container">
-                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 12 12 14 14"></polyline></svg>
-                <span id="toggle-form-text">Preview Form on Page</span>
-              </button>
             </div>
+          </div>
+        </div>
 
-            <!-- Embedded Google Form Container (Collapsible) -->
-            <div class="embedded-form-container" id="embedded-form-container" hidden>
-              <div class="embedded-form-header">
-                <span>Google Form Preview</span>
-                <small>Tip: For the smoothest experience, open the form in a new tab.</small>
-              </div>
-              <div class="embedded-form-frame-wrapper" id="embedded-form-frame-wrapper">
-                <div class="form-embed-status" id="form-embed-loading" hidden>
-                  <p>Loading application form…</p>
-                </div>
-                <div class="form-embed-fallback" id="form-embed-fallback" hidden>
-                  <p class="form-embed-fallback-title">Form preview unavailable</p>
-                  <p class="form-embed-fallback-text">
-                    The embedded form could not load in this browser. Open it in a new tab to continue your application.
-                  </p>
-                  <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary js-application-link form-embed-fallback-link">
-                    <span>Open Application Form</span>
-                  </a>
-                </div>
-                <!-- CONFIG: Paste your Google Form embed URL in the src attribute below -->
-                <iframe
-                  id="google-form-iframe"
-                  src="about:blank"
-                  data-src="https://docs.google.com/forms/d/e/1FAIpQLSe-PLACEHOLDER/viewform?embedded=true"
-                  width="100%"
-                  height="650"
-                  frameborder="0"
-                  marginheight="0"
-                  marginwidth="0"
-                  title="AIESEC in Vavuniya IGVP Application Form">
-                  Loading application form…
-                </iframe>
-              </div>
-            </div>
+      </div>
+    </section>
 
+    <!-- ===================================================================
+         5b. IGVP APPLICATION FORM (branded intro + Google Form embed)
+         =================================================================== -->
+    <section class="section application-form-section" id="application-form" aria-labelledby="application-form-heading">
+      <div class="container">
+
+        <div class="app-form-shell reveal">
+          <header class="app-form-intro">
+            <span class="section-tag">Official Application</span>
+            <h2 id="application-form-heading" class="app-form-title">IGVP Application — AIESEC in Vavuniya</h2>
+            <p class="app-form-lead">
+              Join the Management Body of AIESEC in Vavuniya as a Vice President of our Initiative Group for
+              <strong>Term 27.28</strong>. We're looking for driven individuals passionate about youth leadership,
+              global impact, and personal growth. Apply now to lead and shape the future with AIESEC!
+            </p>
+          </header>
+
+          <div class="app-form-prep">
+            <h3 class="form-subheading">What you'll submit</h3>
+            <ul class="checklist app-form-checklist">
+              <li>Email, full name, registration number &amp; WhatsApp number</li>
+              <li>Vice President position (PM, oGV, oGT, Finance &amp; PD, or Marketing)</li>
+              <li>Commitment confirmation for the role and academic balance</li>
+              <li>Application Questionnaire PDF <span class="req-mark">*</span></li>
+              <li>Powerpoint Presentation <span class="opt-mark">(optional)</span></li>
+              <li>Professional photo <span class="req-mark">*</span></li>
+            </ul>
+            <p class="app-form-note">
+              File uploads require a Google account sign-in. Prefer a larger screen? You can also open the form in a new tab.
+            </p>
+            <a
+              href="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm js-google-form-external"
+            >
+              <span>Open form in new tab</span>
+              <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
           </div>
 
+          <div class="embedded-form-container app-form-embed" id="embedded-form-container">
+            <div class="embedded-form-header">
+              <span>IGVP Application Form</span>
+              <small>Powered by Google Forms · Sign in to upload files</small>
+            </div>
+            <div class="embedded-form-frame-wrapper is-loading" id="embedded-form-frame-wrapper">
+              <div class="form-embed-status" id="form-embed-loading">
+                <p>Loading application form…</p>
+              </div>
+              <div class="form-embed-fallback" id="form-embed-fallback" hidden>
+                <p class="form-embed-fallback-title">Form could not load here</p>
+                <p class="form-embed-fallback-text">
+                  The embedded form could not load in this browser. Open it in a new tab to continue your application.
+                </p>
+                <a
+                  href="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary js-google-form-external form-embed-fallback-link"
+                >
+                  <span>Open Application Form</span>
+                </a>
+              </div>
+              <iframe
+                id="google-form-iframe"
+                src="about:blank"
+                data-src="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform?embedded=true"
+                width="100%"
+                height="1200"
+                frameborder="0"
+                marginheight="0"
+                marginwidth="0"
+                title="IGVP Application Form — AIESEC in Vavuniya"
+                loading="lazy">
+                Loading application form…
+              </iframe>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -600,7 +612,7 @@
         </ul>
 
         <div class="contact-cta reveal">
-          <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary js-application-link">
+          <a href="#application-form" class="btn btn-primary js-application-link">
             <span>Apply Now</span>
           </a>
         </div>
@@ -640,7 +652,7 @@
 
   <!-- Mobile sticky Apply CTA (shown after scroll; hidden near footer) -->
   <div class="mobile-sticky-apply" id="mobile-sticky-apply" hidden>
-    <a href="https://forms.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary js-application-link mobile-sticky-apply-btn" id="mobile-sticky-apply-btn">
+    <a href="#application-form" class="btn btn-primary js-application-link mobile-sticky-apply-btn" id="mobile-sticky-apply-btn">
       <span>Apply Now</span>
       <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
     </a>

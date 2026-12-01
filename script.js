@@ -7,23 +7,25 @@
  * ===================================================================
  */
 const CONFIG = {
-  // 1. APPLICATION FORM LINK (e.g. Google Form, Typeform, etc.)
-  // Change this URL to your real Google Form URL. All apply buttons will automatically update.
-  applicationFormUrl: "https://forms.google.com",
+  // 1. APPLICATION FORM LINK — in-page section (Apply buttons scroll here)
+  applicationFormUrl: "#application-form",
 
-  // 2. EMBEDDED GOOGLE FORM LINK (Optional iframe preview)
-  // To get this: In Google Forms, click 'Send' -> '< >' embed icon -> copy the src URL
-  googleFormEmbedUrl: "https://docs.google.com/forms/d/e/1FAIpQLSe-PLACEHOLDER/viewform?embedded=true",
+  // 2. Full Google Form URL (open in new tab / fallback)
+  googleFormUrl:
+    "https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform",
 
-  // 3. APPLICATION DEADLINE (Sri Lanka Standard Time: UTC+5:30)
+  // 3. Embedded Google Form (file uploads work via Google Drive when signed in)
+  googleFormEmbedUrl:
+    "https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform?embedded=true",
+
+  // 4. APPLICATION DEADLINE (Sri Lanka Standard Time: UTC+5:30)
   // Format: YYYY-MM-DDTHH:mm:ss+05:30
-  // Example below: 11th December 2026, 23:59:59 Sri Lanka time
   deadlineDate: "2026-12-11T23:59:59+05:30",
 
-  // 4. DISPLAY LABEL FOR DEADLINE
+  // 5. DISPLAY LABEL FOR DEADLINE
   deadlineLabel: "11 December 2026 at 23:59 (SLST / UTC+5:30)",
 
-  // 5. CONTACT DETAILS
+  // 6. CONTACT DETAILS
   contactEmail: "aiesec.vavuniya@aiesec.net",
   contactPhone: "+94771234567",
   contactPhoneDisplay: "+94 77 123 4567"
@@ -36,19 +38,28 @@ document.addEventListener("DOMContentLoaded", () => {
   initApplicationLinks();
   initCountdownTimer();
   initMobileNavigation();
-  initFormEmbedToggle();
+  initGoogleFormEmbed();
   initMobileStickyApply();
   initScrollAnimations();
   initStickyNavbar();
 });
 
 /**
- * 1. Automatically sync all application buttons with CONFIG.applicationFormUrl
+ * 1. Sync Apply buttons to #application-form; external links to the real Google Form
  */
 function initApplicationLinks() {
   const applyLinks = document.querySelectorAll(".js-application-link");
   applyLinks.forEach((link) => {
     link.href = CONFIG.applicationFormUrl;
+    link.removeAttribute("target");
+    link.removeAttribute("rel");
+  });
+
+  const externalFormLinks = document.querySelectorAll(".js-google-form-external");
+  externalFormLinks.forEach((link) => {
+    link.href = CONFIG.googleFormUrl || CONFIG.googleFormEmbedUrl.replace("?embedded=true", "");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
   });
 
   const deadlineLabelEl = document.getElementById("deadline-label-text");
@@ -155,18 +166,15 @@ function initMobileNavigation() {
 }
 
 /**
- * 4. Embedded Google Form Toggle + loading / empty / error fallback
+ * 4. Primary Google Form embed — load on page, with loading / fallback states
  */
-function initFormEmbedToggle() {
-  const toggleBtn = document.getElementById("toggle-embed-form-btn");
-  const formContainer = document.getElementById("embedded-form-container");
+function initGoogleFormEmbed() {
   const formIframe = document.getElementById("google-form-iframe");
-  const toggleText = document.getElementById("toggle-form-text");
   const frameWrapper = document.getElementById("embedded-form-frame-wrapper");
   const loadingEl = document.getElementById("form-embed-loading");
   const fallbackEl = document.getElementById("form-embed-fallback");
 
-  if (!toggleBtn || !formContainer || !formIframe) return;
+  if (!formIframe) return;
 
   let loadWatchdog = null;
   let hasShownFallback = false;
@@ -189,30 +197,20 @@ function initFormEmbedToggle() {
     setEmbedState("fallback");
   }
 
-  function startFormLoadWatch() {
-    hasShownFallback = false;
-    setEmbedState("loading");
+  const embedUrl = CONFIG.googleFormEmbedUrl || formIframe.dataset.src || "";
+  const looksPlaceholder = /PLACEHOLDER/i.test(embedUrl) || !embedUrl;
 
-    if (loadWatchdog) clearTimeout(loadWatchdog);
-    // Google Forms often blocks cross-origin inspection; treat long loads / blank frames as failure.
-    loadWatchdog = setTimeout(() => {
-      showFormFallback();
-    }, 8000);
+  if (looksPlaceholder) {
+    showFormFallback();
+    return;
   }
 
   formIframe.addEventListener("load", () => {
-    if (formContainer.hidden) return;
-
-    // about:blank or empty embed URL → show fallback
     const src = formIframe.getAttribute("src") || "";
-    const embedUrl = CONFIG.googleFormEmbedUrl || formIframe.dataset.src || "";
-    const looksPlaceholder = /PLACEHOLDER/i.test(embedUrl) || !embedUrl || src === "about:blank";
-
-    if (looksPlaceholder) {
+    if (!src || src === "about:blank") {
       showFormFallback();
       return;
     }
-
     if (loadWatchdog) {
       clearTimeout(loadWatchdog);
       loadWatchdog = null;
@@ -224,41 +222,19 @@ function initFormEmbedToggle() {
     showFormFallback();
   });
 
-  toggleBtn.addEventListener("click", () => {
-    const isHidden = formContainer.hidden;
-
-    if (isHidden) {
-      const embedUrl = CONFIG.googleFormEmbedUrl || formIframe.dataset.src || "";
-      const looksPlaceholder = /PLACEHOLDER/i.test(embedUrl) || !embedUrl;
-
-      formContainer.hidden = false;
-      toggleBtn.setAttribute("aria-expanded", "true");
-      if (toggleText) toggleText.textContent = "Hide Form Preview";
-
-      if (looksPlaceholder) {
-        showFormFallback();
-      } else {
-        startFormLoadWatch();
-        if (!formIframe.src || formIframe.src === "about:blank" || formIframe.src !== embedUrl) {
-          formIframe.src = embedUrl;
-        } else {
-          // Already loaded previously
-          if (loadWatchdog) clearTimeout(loadWatchdog);
-          setEmbedState("ready");
-        }
-      }
-
-      formContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } else {
-      formContainer.hidden = true;
-      toggleBtn.setAttribute("aria-expanded", "false");
-      if (toggleText) toggleText.textContent = "Preview Form on Page";
-      if (loadWatchdog) {
-        clearTimeout(loadWatchdog);
-        loadWatchdog = null;
-      }
+  hasShownFallback = false;
+  setEmbedState("loading");
+  loadWatchdog = setTimeout(() => {
+    // Cross-origin embeds often never signal failure; keep iframe visible after timeout
+    if (loadWatchdog) {
+      clearTimeout(loadWatchdog);
+      loadWatchdog = null;
     }
-  });
+    setEmbedState("ready");
+  }, 10000);
+
+  formIframe.src = embedUrl;
+  formIframe.dataset.src = embedUrl;
 }
 
 /**
@@ -269,6 +245,7 @@ function initMobileStickyApply() {
   const stickyBtn = document.getElementById("mobile-sticky-apply-btn");
   const footer = document.querySelector(".site-footer");
   const heroApply = document.querySelector(".hero-actions .js-application-link");
+  const formSection = document.getElementById("application-form");
 
   if (!bar) return;
 
@@ -314,14 +291,20 @@ function initMobileStickyApply() {
       nearFooter = footerTop < window.innerHeight - 48;
     }
 
-    // Also hide while primary hero Apply is still in view
+    // Hide while hero Apply or the application form section is in view
     let heroApplyVisible = false;
     if (heroApply) {
       const rect = heroApply.getBoundingClientRect();
       heroApplyVisible = rect.bottom > 0 && rect.top < window.innerHeight * 0.85;
     }
 
-    setVisible(pastHero && !nearFooter && !heroApplyVisible);
+    let formInView = false;
+    if (formSection) {
+      const rect = formSection.getBoundingClientRect();
+      formInView = rect.top < window.innerHeight * 0.55 && rect.bottom > window.innerHeight * 0.25;
+    }
+
+    setVisible(pastHero && !nearFooter && !heroApplyVisible && !formInView);
   }
 
   function onScrollOrResize() {
