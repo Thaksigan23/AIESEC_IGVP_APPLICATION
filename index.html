@@ -299,7 +299,7 @@
     </section>
 
     <!-- ===================================================================
-         5b. IGVP APPLICATION FORM (branded intro + Google Form embed)
+         5b. IGVP APPLICATION FORM (native on-site form → emailed via Web3Forms)
          =================================================================== -->
     <section class="section application-form-section" id="application-form" aria-labelledby="application-form-heading">
       <div class="container">
@@ -326,55 +326,209 @@
               <li>Professional photo <span class="req-mark">*</span></li>
             </ul>
             <p class="app-form-note">
-              File uploads require a Google account sign-in. Prefer a larger screen? You can also open the form in a new tab.
+              Submit directly on this page — no Google sign-in required. Keep files under the size limits shown below so email delivery succeeds.
             </p>
-            <a
-              href="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline btn-sm js-google-form-external"
-            >
-              <span>Open form in new tab</span>
-              <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            </a>
           </div>
 
-          <div class="embedded-form-container app-form-embed" id="embedded-form-container">
-            <div class="embedded-form-header">
+          <div class="native-form-card" id="native-form-card">
+            <div class="native-form-header">
               <span>IGVP Application Form</span>
-              <small>Powered by Google Forms · Sign in to upload files</small>
+              <small>AIESEC in Vavuniya · Term 27.28</small>
             </div>
-            <div class="embedded-form-frame-wrapper is-loading" id="embedded-form-frame-wrapper">
-              <div class="form-embed-status" id="form-embed-loading">
-                <p>Loading application form…</p>
+
+            <form
+              id="igvp-application-form"
+              class="igvp-form"
+              novalidate
+              enctype="multipart/form-data"
+            >
+              <!-- Honeypot (bots fill this; humans leave empty) -->
+              <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+              <div class="form-field">
+                <label for="applicant-email">Email <span class="req-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="applicant-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="name@example.com"
+                />
+                <p class="field-error" id="error-email" hidden></p>
               </div>
-              <div class="form-embed-fallback" id="form-embed-fallback" hidden>
-                <p class="form-embed-fallback-title">Form could not load here</p>
-                <p class="form-embed-fallback-text">
-                  The embedded form could not load in this browser. Open it in a new tab to continue your application.
-                </p>
+
+              <div class="form-field">
+                <label for="applicant-name">Name in Full <span class="req-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="applicant-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  placeholder="As on your university records"
+                />
+                <p class="field-error" id="error-name" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="applicant-reg">Registration Number <span class="req-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="applicant-reg"
+                  name="registration_number"
+                  required
+                  autocomplete="off"
+                  placeholder="e.g. 2020/CSC/001"
+                />
+                <p class="field-error" id="error-registration_number" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="applicant-whatsapp">WhatsApp Number <span class="req-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="tel"
+                  id="applicant-whatsapp"
+                  name="whatsapp_number"
+                  required
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="+94 7X XXX XXXX"
+                />
+                <p class="field-error" id="error-whatsapp_number" hidden></p>
+              </div>
+
+              <fieldset class="form-fieldset">
+                <legend>VP position <span class="req-mark" aria-hidden="true">*</span></legend>
+                <div class="radio-stack" role="radiogroup" aria-required="true">
+                  <label class="radio-option">
+                    <input type="radio" name="vp_position" value="IGVP - People Management (PM)" required />
+                    <span>IGVP - People Management (PM)</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="vp_position" value="Outgoing Global Volunteering (oGV)" />
+                    <span>Outgoing Global Volunteering (oGV)</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="vp_position" value="Outgoing Global Talent (oGT)" />
+                    <span>Outgoing Global Talent (oGT)</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="vp_position" value="Finance & PD" />
+                    <span>Finance &amp; PD</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="vp_position" value="Marketing (MKT)" />
+                    <span>Marketing (MKT)</span>
+                  </label>
+                </div>
+                <p class="field-error" id="error-vp_position" hidden></p>
+              </fieldset>
+
+              <fieldset class="form-fieldset">
+                <legend>
+                  Can you dedicate yourself to this position with confidence, balancing academic responsibilities?
+                  <span class="req-mark" aria-hidden="true">*</span>
+                </legend>
+                <div class="radio-stack" role="radiogroup" aria-required="true">
+                  <label class="radio-option">
+                    <input type="radio" name="dedication" value="Yes, I promise" required />
+                    <span>Yes, I promise</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="dedication" value="I'm not sure" />
+                    <span>I'm not sure</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="dedication" value="May be I will try" />
+                    <span>May be I will try</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="dedication" value="I will not be able to" />
+                    <span>I will not be able to</span>
+                  </label>
+                </div>
+                <p class="field-error" id="error-dedication" hidden></p>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="applicant-questionnaire">
+                  Application Questionnaire PDF <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="file"
+                  id="applicant-questionnaire"
+                  name="questionnaire_pdf"
+                  accept=".pdf,application/pdf"
+                  required
+                />
+                <p class="field-hint">PDF only · max 2&nbsp;MB</p>
+                <p class="field-error" id="error-questionnaire_pdf" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="applicant-presentation">
+                  Powerpoint Presentation <span class="opt-mark">(optional)</span>
+                </label>
+                <input
+                  type="file"
+                  id="applicant-presentation"
+                  name="presentation"
+                  accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                />
+                <p class="field-hint">PPT or PPTX · max 5&nbsp;MB</p>
+                <p class="field-error" id="error-presentation" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="applicant-photo">
+                  Professional Photo <span class="req-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="file"
+                  id="applicant-photo"
+                  name="professional_photo"
+                  accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                  required
+                />
+                <p class="field-hint">JPG, PNG, or WebP · max 2&nbsp;MB</p>
+                <p class="field-error" id="error-professional_photo" hidden></p>
+              </div>
+
+              <div
+                id="form-status"
+                class="form-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg form-submit-btn" id="form-submit-btn">
+                  <span class="btn-label">Submit Application</span>
+                  <span class="btn-loading" hidden>Sending…</span>
+                </button>
+              </div>
+
+              <p class="form-fallback-note">
+                Having trouble with file uploads?
                 <a
                   href="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary js-google-form-external form-embed-fallback-link"
-                >
-                  <span>Open Application Form</span>
-                </a>
-              </div>
-              <iframe
-                id="google-form-iframe"
-                src="about:blank"
-                data-src="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform?embedded=true"
-                width="100%"
-                height="1200"
-                frameborder="0"
-                marginheight="0"
-                marginwidth="0"
-                title="IGVP Application Form — AIESEC in Vavuniya"
-                loading="lazy">
-                Loading application form…
-              </iframe>
+                  class="js-google-form-external"
+                >Use the optional Google Form fallback</a>.
+              </p>
+            </form>
+
+            <div id="form-success-panel" class="form-success-panel" hidden>
+              <div class="form-success-icon" aria-hidden="true">✓</div>
+              <h3 class="form-success-title">Application submitted</h3>
+              <p class="form-success-text">
+                Thank you. Your IGVP application for Term 27.28 has been emailed to the AIESEC in Vavuniya team.
+                Watch your inbox for interview updates.
+              </p>
             </div>
           </div>
         </div>
