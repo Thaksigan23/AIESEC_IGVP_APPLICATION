@@ -2334,13 +2334,14 @@ body.pdf-modal-open {
   transform-origin: center top;
 }
 
-/* Upeksha (contact-4): restored original photo — crop with CSS only
-   (no padded/blurred headroom). Skip shared scale() so real pixels fill. */
+/* Upeksha (contact-4): original photo restored (no padded blur bar).
+   Zoom from ~18% so face sits in-frame, crown stays, floor/waist crop away,
+   and the square fills with continuous real photo pixels. */
 .lcvp-portrait--upeksha img {
   object-fit: cover;
   object-position: center 18%;
-  transform: none;
-  transform-origin: center top;
+  transform: scale(1.48);
+  transform-origin: center 18%;
 }
 
 .lcvp-meta {
