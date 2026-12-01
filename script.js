@@ -52,6 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initCountdownTimer();
   initMobileNavigation();
   initApplicationForm();
+  initPdfPreview();
+  initFileUploadLabels();
   initMobileStickyApply();
   initScrollAnimations();
   initStickyNavbar();
@@ -563,6 +565,82 @@ function initMobileStickyApply() {
   }
 
   updateStickyApply();
+}
+
+/**
+ * 5b. Desktop PDF guide preview modal + guide deep-links
+ */
+function initPdfPreview() {
+  const modal = document.getElementById("pdf-preview-modal");
+  if (!modal) return;
+
+  const openButtons = document.querySelectorAll(".js-pdf-modal-open");
+  const closeTargets = modal.querySelectorAll(".js-pdf-modal-close");
+  let lastFocus = null;
+
+  function openModal() {
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("pdf-modal-open");
+    const closeBtn = modal.querySelector(".pdf-modal-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove("pdf-modal-open");
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus();
+    }
+  }
+
+  openButtons.forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      openModal();
+    });
+  });
+
+  closeTargets.forEach((el) => {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      closeModal();
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) {
+      closeModal();
+    }
+  });
+}
+
+/**
+ * 5c. Show selected filenames in custom file upload rows
+ */
+function initFileUploadLabels() {
+  document.querySelectorAll(".file-field").forEach((field) => {
+    const input = field.querySelector(".file-input");
+    const nameEl = field.querySelector(".file-upload-name");
+    if (!input || !nameEl) return;
+
+    const emptyLabel = nameEl.getAttribute("data-empty") || "No file chosen";
+
+    const syncLabel = () => {
+      const file = input.files && input.files[0];
+      if (file) {
+        nameEl.textContent = file.name;
+        nameEl.classList.add("has-file");
+      } else {
+        nameEl.textContent = emptyLabel;
+        nameEl.classList.remove("has-file");
+      }
+    };
+
+    input.addEventListener("change", syncLabel);
+    syncLabel();
+  });
 }
 
 /**

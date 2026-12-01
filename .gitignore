@@ -12,3 +12,8 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Local image backups / debug crops (do not ship)
+assets/contact-4.original.jpg
+assets/_debug-*.jpg
+assets/_contact-4-gitHEAD.jpg
