@@ -1,276 +1,201 @@
-/**
- * ===================================================================
- * AIESEC in Vavuniya - Initiative Group VP Elections Landing Website
- *
- * CENTRAL CONFIGURATION
- * Edit the values below to customize email delivery, deadline, and contacts.
- * ===================================================================
- */
+/* AIESEC in Vavuniya IGVP application site interactions. */
 const CONFIG = {
-  // 1. APPLICATION FORM LINK — Apply buttons scroll here
   applicationFormUrl: "#application-form",
-
-  // 2. Web3Forms access key (email delivery — no backend / no database)
-  // Get a free key at https://web3forms.com — create an Access Key with the
-  // inbox that should receive applications. Submissions are emailed to that
-  // address automatically (the email you use when creating the key).
+  // Public-facing Web3Forms key. Rotate it in Web3Forms if it has been abused.
   web3formsAccessKey: "e989084c-b8dd-42eb-bbec-f1d70acf74c7",
-
-  // Hint only (for operators): responses go to the email tied to the access key above.
   formRecipientHint: "Responses are emailed to the address used when creating the Web3Forms access key.",
-
-  // 3. Optional Google Form fallback (not the primary submit path)
-  googleFormUrl:
-    "https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform",
-
-  // 4. APPLICATION DEADLINE (Sri Lanka Standard Time: UTC+5:30)
-  // Format: YYYY-MM-DDTHH:mm:ss+05:30
+  googleFormUrl: "https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform",
   deadlineDate: "2026-12-11T23:59:59+05:30",
-
-  // 5. DISPLAY LABEL FOR DEADLINE
-  deadlineLabel: "11 December 2026 at 23:59 (SLST / UTC+5:30)",
-
-  // 6. CONTACT DETAILS
-  contactEmail: "aiesec.vavuniya@aiesec.net",
-  contactPhone: "+94771234567",
-  contactPhoneDisplay: "+94 77 123 4567",
-
-  // 7. File upload limits (Web3Forms free tier is tight on large attachments)
-  maxQuestionnaireBytes: 2 * 1024 * 1024, // 2 MB PDF
-  maxPresentationBytes: 5 * 1024 * 1024, // 5 MB PPT/PPTX
-  maxPhotoBytes: 2 * 1024 * 1024 // 2 MB image
+  deadlineLabel: "11 December 2026 at 23:59 (SLST / UTC+5:30)"
 };
-
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
-/* ===================================================================
-   INITIALIZATION
-   =================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
   initApplicationLinks();
   initCountdownTimer();
   initMobileNavigation();
   initApplicationForm();
   initPdfPreview();
-  initFileUploadLabels();
   initMobileStickyApply();
   initScrollAnimations();
   initStickyNavbar();
 });
 
-/**
- * 1. Sync Apply buttons to #application-form; wire optional Google Form fallback
- */
 function initApplicationLinks() {
-  const applyLinks = document.querySelectorAll(".js-application-link");
-  applyLinks.forEach((link) => {
+  document.querySelectorAll(".js-application-link").forEach((link) => {
     link.href = CONFIG.applicationFormUrl;
     link.removeAttribute("target");
     link.removeAttribute("rel");
   });
-
-  const externalFormLinks = document.querySelectorAll(".js-google-form-external");
-  externalFormLinks.forEach((link) => {
+  document.querySelectorAll(".js-google-form-external").forEach((link) => {
     link.href = CONFIG.googleFormUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   });
-
-  const deadlineLabelEl = document.getElementById("deadline-label-text");
-  if (deadlineLabelEl && CONFIG.deadlineLabel) {
-    deadlineLabelEl.textContent = CONFIG.deadlineLabel;
-  }
+  const deadlineLabel = document.getElementById("deadline-label-text");
+  if (deadlineLabel) deadlineLabel.textContent = CONFIG.deadlineLabel;
 }
 
-/**
- * 2. Countdown Timer
- * Calculates difference against Sri Lanka Standard Time (UTC+5:30)
- */
 function initCountdownTimer() {
-  const daysEl = document.getElementById("days");
-  const hoursEl = document.getElementById("hours");
-  const minutesEl = document.getElementById("minutes");
-  const secondsEl = document.getElementById("seconds");
-  const countdownGrid = document.getElementById("countdown-grid");
-  const closedMessage = document.getElementById("closed-message");
-
-  const targetTime = new Date(CONFIG.deadlineDate).getTime();
-
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = targetTime - now;
-
-    if (isNaN(targetTime)) {
-      console.warn("Invalid deadlineDate format in CONFIG:", CONFIG.deadlineDate);
-      return;
-    }
-
+  const target = new Date(CONFIG.deadlineDate).getTime();
+  const grid = document.getElementById("countdown-grid");
+  const closed = document.getElementById("closed-message");
+  function update() {
+    if (!Number.isFinite(target)) return;
+    const distance = target - Date.now();
     if (distance <= 0) {
-      if (countdownGrid) countdownGrid.style.display = "none";
-      if (closedMessage) closedMessage.hidden = false;
-
-      const applyButtons = document.querySelectorAll(".js-application-link");
-      applyButtons.forEach((btn) => {
-        btn.classList.add("disabled");
-        btn.setAttribute("aria-disabled", "true");
-        btn.setAttribute("title", "Applications are now closed");
+      if (grid) grid.style.display = "none";
+      if (closed) closed.hidden = false;
+      document.querySelectorAll(".js-application-link").forEach((link) => {
+        link.classList.add("disabled");
+        link.setAttribute("aria-disabled", "true");
+        link.title = "Applications are now closed";
       });
-
       const form = document.getElementById("igvp-application-form");
-      const submitBtn = document.getElementById("form-submit-btn");
-      if (form) {
-        form.querySelectorAll("input, button").forEach((el) => {
-          el.disabled = true;
-        });
-      }
-      if (submitBtn) {
-        const label = submitBtn.querySelector(".btn-label");
-        if (label) label.textContent = "Applications Closed";
-      }
+      if (form) form.querySelectorAll("input, button").forEach((el) => { el.disabled = true; });
+      const label = document.querySelector("#form-submit-btn .btn-label");
+      if (label) label.textContent = "Applications Closed";
       return;
     }
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60 * 60)) / 1000);
-
-    if (daysEl) daysEl.textContent = String(days).padStart(2, "0");
-    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
-    if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
-    if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
+    const values = {
+      days: Math.floor(distance / 86400000),
+      hours: Math.floor((distance % 86400000) / 3600000),
+      minutes: Math.floor((distance % 3600000) / 60000),
+      seconds: Math.floor((distance % 60000) / 1000)
+    };
+    Object.entries(values).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(value).padStart(2, "0");
+    });
   }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+  update();
+  setInterval(update, 1000);
 }
 
-/**
- * 3. Mobile Navigation Menu
- */
 function initMobileNavigation() {
-  const toggleBtn = document.getElementById("menu-toggle");
-  const navMenu = document.getElementById("nav-menu");
-  const navLinks = document.querySelectorAll(".nav-link, .nav-apply-btn");
-
-  if (!toggleBtn || !navMenu) return;
-
-  function toggleMenu(open) {
-    const isExpanded = open !== undefined ? open : toggleBtn.getAttribute("aria-expanded") === "false";
-    toggleBtn.setAttribute("aria-expanded", String(isExpanded));
-    navMenu.classList.toggle("open", isExpanded);
-    document.body.style.overflow = isExpanded ? "hidden" : "";
+  const button = document.getElementById("menu-toggle");
+  const menu = document.getElementById("nav-menu");
+  if (!button || !menu) return;
+  function toggle(open) {
+    const expanded = open === undefined ? button.getAttribute("aria-expanded") !== "true" : open;
+    button.setAttribute("aria-expanded", String(expanded));
+    menu.classList.toggle("open", expanded);
+    document.body.style.overflow = expanded ? "hidden" : "";
   }
-
-  toggleBtn.addEventListener("click", () => toggleMenu());
-
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => toggleMenu(false));
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && navMenu.classList.contains("open")) {
-      toggleMenu(false);
-    }
-  });
-
-  document.addEventListener("click", (e) => {
-    if (
-      navMenu.classList.contains("open") &&
-      !navMenu.contains(e.target) &&
-      !toggleBtn.contains(e.target)
-    ) {
-      toggleMenu(false);
-    }
+  button.addEventListener("click", () => toggle());
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => toggle(false)));
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") toggle(false); });
+  document.addEventListener("click", (event) => {
+    if (menu.classList.contains("open") && !menu.contains(event.target) && !button.contains(event.target)) toggle(false);
   });
 }
 
-/**
- * 4. Native IGVP application form → Web3Forms email delivery
- */
+// Replace the original attachment controls with simple share-link inputs. The
+// browser never uploads the actual documents; Web3Forms receives only URLs.
+function convertUploadFieldToDriveLink(field, config) {
+  const oldInput = field.querySelector('input[type="file"]');
+  if (!oldInput) return;
+  const input = document.createElement("input");
+  input.type = "url";
+  input.id = oldInput.id;
+  input.name = oldInput.name;
+  input.required = config.required;
+  input.autocomplete = "url";
+  input.inputMode = "url";
+  input.placeholder = "https://drive.google.com/file/d/.../view";
+  input.className = "drive-link-input";
+  input.setAttribute("aria-describedby", `${config.errorId} ${config.hintId}`);
+  const row = field.querySelector(".file-upload-row");
+  if (row) {
+    row.className = "drive-link-row";
+    row.replaceChildren(input);
+  } else {
+    oldInput.replaceWith(input);
+  }
+  const hint = field.querySelector(".field-hint");
+  if (hint) {
+    hint.id = config.hintId;
+    hint.textContent = config.required
+      ? "Required. Paste the Google Drive sharing link. Set General access to Anyone with the link — Viewer."
+      : "Optional. Paste a Google Drive sharing link and set General access to Anyone with the link — Viewer. Leave blank if you are not submitting a presentation.";
+  }
+  const guidance = field.querySelector(".field-guidance");
+  if (guidance) guidance.textContent = config.guidance;
+  const label = field.querySelector("label");
+  if (label) label.htmlFor = input.id;
+  field.classList.remove("file-field");
+  field.classList.add("drive-link-field");
+}
+
 function initApplicationForm() {
   const form = document.getElementById("igvp-application-form");
   if (!form) return;
+  const docs = [
+    {
+      name: "questionnaire_pdf", errorId: "error-questionnaire_pdf", hintId: "hint-questionnaire_pdf", required: true,
+      guidance: "Upload your completed questionnaire PDF to Google Drive, then paste its sharing link here. Use the Application Guide to complete the first 3 sections and the Section 4 questions for the IGVP position you selected."
+    },
+    {
+      name: "presentation", errorId: "error-presentation", hintId: "hint-presentation", required: false,
+      guidance: "Optional: upload your role-related work/presentation as a PPT or PPTX to Google Drive, then paste its sharing link. You will present this deck at interview."
+    },
+    {
+      name: "professional_photo", errorId: "error-professional_photo", hintId: "hint-professional_photo", required: true,
+      guidance: "Upload a professional JPG, PNG, or WebP photo to Google Drive, then paste its sharing link here."
+    }
+  ];
+  docs.forEach((doc) => {
+    const field = form.querySelector(`[name="${doc.name}"]`)?.closest(".form-field");
+    if (field) convertUploadFieldToDriveLink(field, doc);
+  });
+  const prep = document.querySelector(".app-form-prep-note");
+  if (prep) prep.innerHTML = 'Submit on this page — no Google sign-in required. Fields marked <span class="req-mark">*</span> are required. Upload documents to Google Drive and paste their sharing links below; no files are attached to the email.';
+  const docsNote = form.querySelector(".form-section-note");
+  if (docsNote) docsNote.innerHTML = 'Upload the required documents to Google Drive, then paste a separate sharing link for each below. For every submitted file, set <strong>General access</strong> to <strong>Anyone with the link</strong> and role to <strong>Viewer</strong>. Do not paste links that require a sign-in or request for access. Only share the submitted documents, and remove public link access after the application process.';
+  const fallbackNote = form.querySelector(".form-fallback-note");
+  if (fallbackNote) fallbackNote.innerHTML = 'Having trouble with the form? <a href="' + CONFIG.googleFormUrl + '" target="_blank" rel="noopener noreferrer" class="js-google-form-external">Use the optional Google Form fallback</a>.';
 
   const submitBtn = document.getElementById("form-submit-btn");
   const statusEl = document.getElementById("form-status");
   const successPanel = document.getElementById("form-success-panel");
-  const btnLabel = submitBtn ? submitBtn.querySelector(".btn-label") : null;
-  const btnLoading = submitBtn ? submitBtn.querySelector(".btn-loading") : null;
-
+  const btnLabel = submitBtn?.querySelector(".btn-label");
+  const btnLoading = submitBtn?.querySelector(".btn-loading");
   let isSubmitting = false;
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (isSubmitting) return;
-
     clearFormErrors(form);
     setFormStatus(statusEl, "", null);
-
     const validation = validateApplicationForm(form);
     if (!validation.ok) {
       showFieldErrors(form, validation.errors);
-      setFormStatus(
-        statusEl,
-        "Please fix the highlighted fields and try again.",
-        "error"
-      );
-      const firstInvalid = form.querySelector(".is-invalid, .form-fieldset.is-invalid");
-      if (firstInvalid) {
-        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      setFormStatus(statusEl, "Please fix the highlighted fields and try again.", "error");
+      form.querySelector(".is-invalid, .form-fieldset.is-invalid")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
-
     const accessKey = (CONFIG.web3formsAccessKey || "").trim();
     if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
-      setFormStatus(
-        statusEl,
-        "Form email delivery is not configured yet. Set CONFIG.web3formsAccessKey in script.js (get a free key at https://web3forms.com). You can use the optional Google Form fallback link below.",
-        "error"
-      );
+      setFormStatus(statusEl, "Email delivery is not configured. Please use the Google Form fallback.", "error");
       return;
     }
-
     isSubmitting = true;
     setSubmittingUI(true, submitBtn, btnLabel, btnLoading);
     setFormStatus(statusEl, "Sending your application…", "loading");
-
     try {
-      const payload = buildWeb3FormsPayload(form, accessKey);
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        body: payload
-      });
-
+      const response = await fetch(WEB3FORMS_ENDPOINT, { method: "POST", body: buildWeb3FormsPayload(form, accessKey) });
       let result = null;
-      try {
-        result = await response.json();
-      } catch (_) {
-        result = null;
-      }
-
+      try { result = await response.json(); } catch (_) { /* empty or invalid response */ }
       if (!response.ok || !result || result.success !== true) {
-        const apiMessage =
-          (result && (result.message || result.error)) ||
-          `Submission failed (${response.status}).`;
-        const sizeHint =
-          /size|large|file|attachment|limit|upload/i.test(String(apiMessage))
-            ? " File attachments may exceed the free email provider limit — compress your PDF/photo or use the optional Google Form fallback below."
-            : " If large files are the issue, compress them or use the optional Google Form fallback below.";
-        throw new Error(`${apiMessage}${sizeHint}`);
+        const reason = (result && (result.message || result.error)) || `Submission failed (${response.status}).`;
+        throw new Error(`${reason} Please check the sharing permissions on your Drive links and try again.`);
       }
-
       form.hidden = true;
       if (successPanel) successPanel.hidden = false;
       setFormStatus(statusEl, "", null);
       successPanel?.scrollIntoView({ behavior: "smooth", block: "center" });
-    } catch (err) {
-      const message =
-        err && err.message
-          ? err.message
-          : "Something went wrong while sending. Please try again, or use the optional Google Form fallback.";
-      setFormStatus(statusEl, message, "error");
+    } catch (error) {
+      setFormStatus(statusEl, error?.message || "Something went wrong while sending. Please try again or use the Google Form fallback.", "error");
     } finally {
       isSubmitting = false;
       setSubmittingUI(false, submitBtn, btnLabel, btnLoading);
@@ -278,412 +203,151 @@ function initApplicationForm() {
   });
 }
 
-function setSubmittingUI(busy, submitBtn, btnLabel, btnLoading) {
-  if (!submitBtn) return;
-  submitBtn.disabled = busy;
-  if (btnLabel) btnLabel.hidden = busy;
-  if (btnLoading) btnLoading.hidden = !busy;
-}
-
-function setFormStatus(statusEl, message, type) {
-  if (!statusEl) return;
-  if (!message) {
-    statusEl.hidden = true;
-    statusEl.textContent = "";
-    statusEl.classList.remove("is-loading", "is-error", "is-success");
-    return;
+function validateDriveLink(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    return url.protocol === "https:" && (host === "drive.google.com" || host === "docs.google.com") && url.pathname.length > 1;
+  } catch (_) {
+    return false;
   }
-  statusEl.hidden = false;
-  statusEl.textContent = message;
-  statusEl.classList.remove("is-loading", "is-error", "is-success");
-  if (type) statusEl.classList.add(`is-${type}`);
-}
-
-function clearFormErrors(form) {
-  form.querySelectorAll(".field-error").forEach((el) => {
-    el.hidden = true;
-    el.textContent = "";
-  });
-  form.querySelectorAll(".is-invalid").forEach((el) => {
-    el.classList.remove("is-invalid");
-  });
-  form.querySelectorAll(".form-fieldset.is-invalid").forEach((el) => {
-    el.classList.remove("is-invalid");
-  });
-}
-
-function showFieldErrors(form, errors) {
-  Object.entries(errors).forEach(([key, message]) => {
-    const errorEl = form.querySelector(`#error-${key}`);
-    if (errorEl) {
-      errorEl.textContent = message;
-      errorEl.hidden = false;
-    }
-
-    if (key === "vp_position" || key === "dedication") {
-      const fieldset = errorEl ? errorEl.closest("fieldset") : null;
-      if (fieldset) fieldset.classList.add("is-invalid");
-      return;
-    }
-
-    const field = form.querySelector(`[name="${key}"]`);
-    if (field) field.classList.add("is-invalid");
-  });
-}
-
-function formatMb(bytes) {
-  return (bytes / (1024 * 1024)).toFixed(bytes % (1024 * 1024) === 0 ? 0 : 1);
-}
-
-function fieldValue(form, fieldName) {
-  const el = form.elements.namedItem(fieldName);
-  if (!el || typeof el === "string") return "";
-  if (el instanceof RadioNodeList) {
-    return (el.value || "").trim();
-  }
-  return (el.value || "").trim();
-}
-
-function fieldFile(form, fieldName) {
-  const el = form.elements.namedItem(fieldName);
-  if (!el || !el.files) return null;
-  return el.files[0] || null;
 }
 
 function validateApplicationForm(form) {
   const errors = {};
-  const email = fieldValue(form, "email");
-  const name = fieldValue(form, "name");
-  const reg = fieldValue(form, "registration_number");
-  const whatsapp = fieldValue(form, "whatsapp_number");
-  const vp = form.querySelector('input[name="vp_position"]:checked');
-  const dedication = form.querySelector('input[name="dedication"]:checked');
-  const questionnaire = fieldFile(form, "questionnaire_pdf");
-  const presentation = fieldFile(form, "presentation");
-  const photo = fieldFile(form, "professional_photo");
+  const get = (name) => (form.elements.namedItem(name)?.value || "").trim();
+  const email = get("email");
+  const whatsapp = get("whatsapp_number");
+  if (!email) errors.email = "Email is required.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Enter a valid email address.";
+  if (!get("name")) errors.name = "Full name is required.";
+  if (!get("registration_number")) errors.registration_number = "Registration number is required.";
+  if (!whatsapp) errors.whatsapp_number = "WhatsApp number is required.";
+  else if (whatsapp.replace(/\D/g, "").length < 9) errors.whatsapp_number = "Enter a valid WhatsApp number.";
+  if (!form.querySelector('input[name="vp_position"]:checked')) errors.vp_position = "Select a VP position.";
+  if (!form.querySelector('input[name="dedication"]:checked')) errors.dedication = "Select one of the dedication options.";
 
-  if (!email) {
-    errors.email = "Email is required.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = "Enter a valid email address.";
-  }
-
-  if (!name) errors.name = "Full name is required.";
-  if (!reg) errors.registration_number = "Registration number is required.";
-  if (!whatsapp) {
-    errors.whatsapp_number = "WhatsApp number is required.";
-  } else if (whatsapp.replace(/\D/g, "").length < 9) {
-    errors.whatsapp_number = "Enter a valid WhatsApp number.";
-  }
-
-  if (!vp) errors.vp_position = "Select a VP position.";
-  if (!dedication) errors.dedication = "Select one of the dedication options.";
-
-  if (!questionnaire) {
-    errors.questionnaire_pdf = "Upload your Application Questionnaire PDF.";
-  } else {
-    const pdfOk =
-      questionnaire.type === "application/pdf" ||
-      /\.pdf$/i.test(questionnaire.name);
-    if (!pdfOk) {
-      errors.questionnaire_pdf = "Questionnaire must be a PDF file.";
-    } else if (questionnaire.size > CONFIG.maxQuestionnaireBytes) {
-      errors.questionnaire_pdf = `PDF must be under ${formatMb(CONFIG.maxQuestionnaireBytes)} MB.`;
-    }
-  }
-
-  if (presentation) {
-    const pptOk =
-      /\.pptx?$/i.test(presentation.name) ||
-      presentation.type === "application/vnd.ms-powerpoint" ||
-      presentation.type ===
-        "application/vnd.openxmlformats-officedocument.presentationml.presentation";
-    if (!pptOk) {
-      errors.presentation = "Presentation must be a PPT or PPTX file.";
-    } else if (presentation.size > CONFIG.maxPresentationBytes) {
-      errors.presentation = `Presentation must be under ${formatMb(CONFIG.maxPresentationBytes)} MB.`;
-    }
-  }
-
-  if (!photo) {
-    errors.professional_photo = "Upload a professional photo.";
-  } else {
-    const imageOk =
-      /^image\/(jpeg|png|webp)$/i.test(photo.type) ||
-      /\.(jpe?g|png|webp)$/i.test(photo.name);
-    if (!imageOk) {
-      errors.professional_photo = "Photo must be JPG, PNG, or WebP.";
-    } else if (photo.size > CONFIG.maxPhotoBytes) {
-      errors.professional_photo = `Photo must be under ${formatMb(CONFIG.maxPhotoBytes)} MB.`;
-    }
-  }
-
+  [
+    ["questionnaire_pdf", true, "questionnaire_pdf"],
+    ["presentation", false, "presentation"],
+    ["professional_photo", true, "professional_photo"]
+  ].forEach(([name, required, key]) => {
+    const value = get(name);
+    if (required && !value) errors[key] = "Paste the Google Drive sharing link for this document.";
+    else if (value && !validateDriveLink(value)) errors[key] = "Enter a valid HTTPS Google Drive sharing link.";
+  });
   return { ok: Object.keys(errors).length === 0, errors };
 }
 
 function buildWeb3FormsPayload(form, accessKey) {
   const data = new FormData();
+  const get = (name) => (form.elements.namedItem(name)?.value || "").trim();
   data.append("access_key", accessKey);
   data.append("subject", "IGVP Application — AIESEC in Vavuniya Term 27.28");
   data.append("from_name", "IGVP Applications Site");
-  data.append("replyto", fieldValue(form, "email"));
-
-  // Structured fields for the email body
-  data.append("Email", fieldValue(form, "email"));
-  data.append("Name in Full", fieldValue(form, "name"));
-  data.append("Registration Number", fieldValue(form, "registration_number"));
-  data.append("WhatsApp Number", fieldValue(form, "whatsapp_number"));
-
-  const vp = form.querySelector('input[name="vp_position"]:checked');
-  const dedication = form.querySelector('input[name="dedication"]:checked');
-  data.append("VP position", vp ? vp.value : "");
-  data.append(
-    "Dedication / confidence",
-    dedication ? dedication.value : ""
-  );
+  data.append("replyto", get("email"));
+  data.append("Email", get("email"));
+  data.append("Name in Full", get("name"));
+  data.append("Registration Number", get("registration_number"));
+  data.append("WhatsApp Number", get("whatsapp_number"));
+  data.append("VP position", form.querySelector('input[name="vp_position"]:checked')?.value || "");
+  data.append("Dedication / confidence", form.querySelector('input[name="dedication"]:checked')?.value || "");
+  data.append("Questionnaire PDF Drive link", get("questionnaire_pdf"));
+  data.append("Presentation Drive link (optional)", get("presentation") || "Not provided");
+  data.append("Professional Photo Drive link", get("professional_photo"));
+  data.append("Drive sharing requirement", "Applicants were instructed to set General access to Anyone with the link — Viewer.");
   data.append("Term", "27.28");
   data.append("Campaign", "IGVP Application - AIESEC in Vavuniya");
-
-  // Honeypot — must stay empty for humans
   const bot = form.elements.namedItem("botcheck");
   data.append("botcheck", bot && bot.checked ? "true" : "");
-
-  const questionnaire = fieldFile(form, "questionnaire_pdf");
-  const presentation = fieldFile(form, "presentation");
-  const photo = fieldFile(form, "professional_photo");
-
-  // Best-effort file attach (multipart). Free tier may reject oversized payloads.
-  if (questionnaire) {
-    data.append("Questionnaire PDF", questionnaire, questionnaire.name);
-  }
-  if (presentation) {
-    data.append("Powerpoint Presentation", presentation, presentation.name);
-  }
-  if (photo) {
-    data.append("Professional Photo", photo, photo.name);
-  }
-
   return data;
 }
 
-/**
- * 5. Mobile sticky Apply Now bar — after scroll, hide near footer / while pressing Apply
- */
-function initMobileStickyApply() {
-  const bar = document.getElementById("mobile-sticky-apply");
-  const stickyBtn = document.getElementById("mobile-sticky-apply-btn");
-  const footer = document.querySelector(".site-footer");
-  const heroApply = document.querySelector(".hero-actions .js-application-link");
-  const formSection = document.getElementById("application-form");
-
-  if (!bar) return;
-
-  const mq = window.matchMedia("(max-width: 767px)");
-  let hideUntil = 0;
-  let ticking = false;
-
-  function isMobile() {
-    return mq.matches;
-  }
-
-  function setVisible(show) {
-    if (!isMobile()) {
-      bar.hidden = true;
-      bar.classList.remove("is-visible");
-      document.body.classList.remove("has-mobile-sticky-apply");
-      return;
-    }
-
-    bar.hidden = false;
-    bar.classList.toggle("is-visible", show);
-    document.body.classList.toggle("has-mobile-sticky-apply", show);
-  }
-
-  function updateStickyApply() {
-    ticking = false;
-    if (!isMobile()) {
-      setVisible(false);
-      return;
-    }
-
-    if (Date.now() < hideUntil) {
-      setVisible(false);
-      return;
-    }
-
-    const scrollY = window.scrollY || window.pageYOffset;
-    const pastHero = scrollY > Math.min(window.innerHeight * 0.45, 320);
-
-    let nearFooter = false;
-    if (footer) {
-      const footerTop = footer.getBoundingClientRect().top;
-      nearFooter = footerTop < window.innerHeight - 48;
-    }
-
-    let heroApplyVisible = false;
-    if (heroApply) {
-      const rect = heroApply.getBoundingClientRect();
-      heroApplyVisible = rect.bottom > 0 && rect.top < window.innerHeight * 0.85;
-    }
-
-    let formInView = false;
-    if (formSection) {
-      const rect = formSection.getBoundingClientRect();
-      formInView = rect.top < window.innerHeight * 0.55 && rect.bottom > window.innerHeight * 0.25;
-    }
-
-    setVisible(pastHero && !nearFooter && !heroApplyVisible && !formInView);
-  }
-
-  function onScrollOrResize() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(updateStickyApply);
-  }
-
-  window.addEventListener("scroll", onScrollOrResize, { passive: true });
-  window.addEventListener("resize", onScrollOrResize, { passive: true });
-  if (typeof mq.addEventListener === "function") {
-    mq.addEventListener("change", onScrollOrResize);
-  } else if (typeof mq.addListener === "function") {
-    mq.addListener(onScrollOrResize);
-  }
-
-  document.querySelectorAll(".js-application-link").forEach((link) => {
-    link.addEventListener("pointerdown", () => {
-      hideUntil = Date.now() + 2500;
-      setVisible(false);
-    });
+function setSubmittingUI(busy, button, label, loading) {
+  if (!button) return;
+  button.disabled = busy;
+  if (label) label.hidden = busy;
+  if (loading) loading.hidden = !busy;
+}
+function setFormStatus(element, message, type) {
+  if (!element) return;
+  element.hidden = !message;
+  element.textContent = message;
+  element.classList.remove("is-loading", "is-error", "is-success");
+  if (type) element.classList.add(`is-${type}`);
+}
+function clearFormErrors(form) {
+  form.querySelectorAll(".field-error").forEach((el) => { el.hidden = true; el.textContent = ""; });
+  form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+}
+function showFieldErrors(form, errors) {
+  Object.entries(errors).forEach(([key, message]) => {
+    const error = form.querySelector(`#error-${key}`);
+    if (error) { error.textContent = message; error.hidden = false; }
+    if (key === "vp_position" || key === "dedication") error?.closest("fieldset")?.classList.add("is-invalid");
+    else form.querySelector(`[name="${key}"]`)?.classList.add("is-invalid");
   });
-
-  if (stickyBtn) {
-    stickyBtn.addEventListener("click", () => {
-      hideUntil = Date.now() + 2500;
-      setVisible(false);
-    });
-  }
-
-  updateStickyApply();
 }
 
-/**
- * 5b. Desktop PDF guide preview modal + guide deep-links
- */
 function initPdfPreview() {
   const modal = document.getElementById("pdf-preview-modal");
   if (!modal) return;
-
-  const openButtons = document.querySelectorAll(".js-pdf-modal-open");
-  const closeTargets = modal.querySelectorAll(".js-pdf-modal-close");
-  let lastFocus = null;
-
-  function openModal() {
+  let lastFocus;
+  const close = () => {
+    modal.hidden = true;
+    document.body.classList.remove("pdf-modal-open");
+    lastFocus?.focus?.();
+  };
+  document.querySelectorAll(".js-pdf-modal-open").forEach((button) => button.addEventListener("click", (event) => {
+    event.preventDefault();
     if (window.matchMedia("(max-width: 767px)").matches) return;
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("pdf-modal-open");
-    const closeBtn = modal.querySelector(".pdf-modal-close");
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeModal() {
-    modal.hidden = true;
-    document.body.classList.remove("pdf-modal-open");
-    if (lastFocus && typeof lastFocus.focus === "function") {
-      lastFocus.focus();
-    }
-  }
-
-  openButtons.forEach((btn) => {
-    btn.addEventListener("click", (event) => {
-      event.preventDefault();
-      openModal();
-    });
-  });
-
-  closeTargets.forEach((el) => {
-    el.addEventListener("click", (event) => {
-      event.preventDefault();
-      closeModal();
-    });
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) {
-      closeModal();
-    }
-  });
+    modal.querySelector(".pdf-modal-close")?.focus();
+  }));
+  modal.querySelectorAll(".js-pdf-modal-close").forEach((el) => el.addEventListener("click", (event) => { event.preventDefault(); close(); }));
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !modal.hidden) close(); });
 }
 
-/**
- * 5c. Show selected filenames in custom file upload rows
- */
-function initFileUploadLabels() {
-  document.querySelectorAll(".file-field").forEach((field) => {
-    const input = field.querySelector(".file-input");
-    const nameEl = field.querySelector(".file-upload-name");
-    if (!input || !nameEl) return;
-
-    const emptyLabel = nameEl.getAttribute("data-empty") || "No file chosen";
-
-    const syncLabel = () => {
-      const file = input.files && input.files[0];
-      if (file) {
-        nameEl.textContent = file.name;
-        nameEl.classList.add("has-file");
-      } else {
-        nameEl.textContent = emptyLabel;
-        nameEl.classList.remove("has-file");
-      }
-    };
-
-    input.addEventListener("change", syncLabel);
-    syncLabel();
-  });
+function initMobileStickyApply() {
+  const bar = document.getElementById("mobile-sticky-apply");
+  if (!bar) return;
+  const footer = document.querySelector(".site-footer");
+  const heroApply = document.querySelector(".hero-actions .js-application-link");
+  const formSection = document.getElementById("application-form");
+  const media = window.matchMedia("(max-width: 767px)");
+  let hideUntil = 0;
+  let scheduled = false;
+  function update() {
+    scheduled = false;
+    const mobile = media.matches;
+    const heroRect = heroApply?.getBoundingClientRect();
+    const formRect = formSection?.getBoundingClientRect();
+    const footerTop = footer?.getBoundingClientRect().top ?? Infinity;
+    const show = mobile && Date.now() >= hideUntil && window.scrollY > Math.min(window.innerHeight * 0.45, 320) && footerTop >= window.innerHeight - 48 && !(heroRect && heroRect.bottom > 0 && heroRect.top < window.innerHeight * 0.85) && !(formRect && formRect.top < window.innerHeight * 0.55 && formRect.bottom > window.innerHeight * 0.25);
+    bar.hidden = !mobile;
+    bar.classList.toggle("is-visible", show);
+    document.body.classList.toggle("has-mobile-sticky-apply", show);
+  }
+  const schedule = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  media.addEventListener?.("change", schedule);
+  document.querySelectorAll(".js-application-link").forEach((link) => link.addEventListener("pointerdown", () => { hideUntil = Date.now() + 2500; update(); }));
+  update();
 }
 
-/**
- * 6. Subtle Scroll Reveal Animations using IntersectionObserver
- */
 function initScrollAnimations() {
-  const revealElements = document.querySelectorAll(".reveal");
-
-  if (!("IntersectionObserver" in window)) {
-    revealElements.forEach((el) => el.classList.add("revealed"));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("revealed");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      root: null,
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px"
-    }
-  );
-
-  revealElements.forEach((el) => observer.observe(el));
+  const elements = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { elements.forEach((el) => el.classList.add("revealed")); return; }
+  const observer = new IntersectionObserver((entries, obs) => entries.forEach((entry) => {
+    if (entry.isIntersecting) { entry.target.classList.add("revealed"); obs.unobserve(entry.target); }
+  }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  elements.forEach((el) => observer.observe(el));
 }
-
-/**
- * 7. Sticky Navbar Shadow Effect on Scroll
- */
 function initStickyNavbar() {
   const navbar = document.getElementById("top-navbar");
   if (!navbar) return;
-
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 20) {
-      navbar.classList.add("scrolled");
-    } else {
-      navbar.classList.remove("scrolled");
-    }
-  }, { passive: true });
+  window.addEventListener("scroll", () => navbar.classList.toggle("scrolled", window.scrollY > 20), { passive: true });
 }
