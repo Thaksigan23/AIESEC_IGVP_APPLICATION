@@ -16,11 +16,10 @@
 
   <!-- Open Graph / Facebook / WhatsApp Preview -->
   <meta property="og:type" content="website" />
-  <!-- Production URL: update if your Vercel/Netlify subdomain differs -->
   <meta property="og:url" content="https://aiesec-vavuniya-igvp.vercel.app/" />
   <meta property="og:title" content="Lead with AIESEC in Vavuniya | IGVP Term 27.28" />
   <meta property="og:description" content="IGVP applications are open for Term 27.28. Join AIESEC in Vavuniya as an Initiative Group Vice President. Apply by 11 December 2026." />
-  <meta property="og:image" content="assets/hero.jpg" /> <!-- Large preview for WhatsApp/social shares -->
+  <meta property="og:image" content="assets/hero.jpg" />
   <meta property="og:image:alt" content="AIESEC in Vavuniya community - Initiative Group VP Elections" />
   <meta property="og:site_name" content="AIESEC in Vavuniya" />
 
@@ -44,15 +43,11 @@
 </head>
 <body>
 
-  <!-- ===================================================================
-       1. STICKY NAVBAR
-       =================================================================== -->
   <header class="navbar" id="top-navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-brand" aria-label="AIESEC in Vavuniya home">
         <span class="brand-name">AIESEC</span><span class="brand-local"> in Vavuniya</span>
       </a>
-      <!-- Desktop Navigation Menu -->
       <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
         <ul class="nav-list">
           <li><a href="#how-to-apply" class="nav-link">How to Apply</a></li>
@@ -65,8 +60,6 @@
           <a href="#application-form" class="btn btn-primary btn-sm nav-apply-btn js-application-link">Apply Now</a>
         </div>
       </nav>
-
-      <!-- Mobile Hamburger Button -->
       <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
         <span class="hamburger-bar"></span>
         <span class="hamburger-bar"></span>
@@ -76,39 +69,28 @@
   </header>
 
   <main>
-    <!-- ===================================================================
-         2. HERO - split: copy left, photo right
-         =================================================================== -->
     <section class="hero-section" id="hero" aria-label="AIESEC in Vavuniya campaign hero">
       <div class="hero-split">
         <div class="hero-copy">
           <p class="hero-eyebrow">Applications are open</p>
-
           <h1 class="hero-title">
             <span class="hero-title-line">AIESEC in Vavuniya</span>
             <span class="hero-title-line">Lead the Next Chapter</span>
           </h1>
-
-          <p class="hero-subtitle">
-            Applications are open for Initiative Group Vice President (VP) roles, Term 27.28.
-          </p>
-
+          <p class="hero-subtitle">Applications are open for Initiative Group Vice President (VP) roles, Term 27.28.</p>
           <div class="hero-actions">
             <a href="#application-form" class="btn btn-primary btn-lg js-application-link">
               <span>Apply Now</span>
               <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
             </a>
-
             <a href="#downloads-apply" class="btn btn-hero-ghost btn-lg js-guide-link">
               <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
               <span>View Guide</span>
             </a>
           </div>
 
-          <!-- Live deadline countdown (driven by script.js via #days/#hours/#minutes/#seconds) -->
           <div class="hero-countdown" aria-label="Application deadline countdown">
             <p class="hero-countdown-label">Time left to submit</p>
-
             <div class="countdown-grid" id="countdown-grid">
               <div class="time-card"><div class="time-digit" id="days">00</div><span class="time-label">Days</span></div>
               <div class="time-separator" aria-hidden="true">:</div>
@@ -118,28 +100,20 @@
               <div class="time-separator" aria-hidden="true">:</div>
               <div class="time-card"><div class="time-digit" id="seconds">00</div><span class="time-label">Seconds</span></div>
             </div>
-
             <div class="applications-closed-banner" id="closed-message" hidden>
               <div class="closed-icon" aria-hidden="true">⚠️</div>
               <h3>Applications Are Now Closed</h3>
               <p>The deadline for Initiative Group VP applications has passed. Thank you to everyone who applied! Please stay tuned for election updates.</p>
             </div>
-
-            <p class="countdown-deadline-note">
-              Deadline: <strong id="deadline-label-text">11 December 2026 at 23:59 (SLST / UTC+5:30)</strong>
-            </p>
+            <p class="countdown-deadline-note">Deadline: <strong id="deadline-label-text">11 December 2026 at 23:59 (SLST / UTC+5:30)</strong></p>
           </div>
         </div>
-
         <div class="hero-media">
           <img class="hero-image" src="assets/hero.jpg" alt="AIESEC in Vavuniya members at Summer Induction" width="1024" height="576" loading="eager" fetchpriority="high" decoding="async" />
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         3. HOW TO APPLY (3 SIMPLE STEPS)
-         =================================================================== -->
     <section class="section steps-section" id="how-to-apply">
       <div class="container">
         <div class="section-header reveal">
@@ -147,27 +121,24 @@
           <h2 class="section-title">How to Apply in 3 Simple Steps</h2>
           <p class="section-subtitle">Follow this clear roadmap to complete your candidacy submission successfully.</p>
         </div>
-
         <div class="steps-grid">
           <div class="step-card reveal">
             <div class="step-number" style="--step-accent: #037EF3;">01</div>
-            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg></div>
+            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path></svg></div>
             <h3 class="step-title">Read the Application Guide</h3>
             <p class="step-desc">Thoroughly review the VP booklet to understand each executive portfolio's scope, job descriptions, eligibility criteria, and deliverables.</p>
             <a href="#downloads-apply" class="step-link js-guide-link"><span>View Guide</span> &rarr;</a>
           </div>
-
           <div class="step-card reveal">
             <div class="step-number" style="--step-accent: #037EF3;">02</div>
-            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
+            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
             <h3 class="step-title">Fill out Application Form</h3>
-            <p class="step-desc">Complete the online form: choose your VP portfolio, confirm your commitment, and upload your questionnaire PDF, optional presentation, and professional photo.</p>
+            <p class="step-desc">Complete the online form: choose your VP portfolio, confirm your commitment, and provide Google Drive links for your questionnaire, optional presentation, and professional photo.</p>
             <a href="#application-form" class="step-link js-application-link"><span>Open Online Form</span> &rarr;</a>
           </div>
-
           <div class="step-card reveal">
             <div class="step-number" style="--step-accent: #037EF3;">03</div>
-            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></div>
+            <div class="step-icon-wrap" style="--icon-bg: #EAF4FE; --icon-color: #037EF3;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></div>
             <h3 class="step-title">Submit Before Deadline</h3>
             <p class="step-desc">Review your responses carefully and submit your application prior to the cutoff date. Keep an eye on your email for the interview schedule.</p>
             <a href="#timeline" class="step-link"><span>View Key Dates</span> &rarr;</a>
@@ -176,9 +147,6 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         5. DOWNLOADS (GUIDE)
-         =================================================================== -->
     <section class="section downloads-section" id="downloads-apply">
       <div class="container">
         <div class="section-header reveal">
@@ -186,7 +154,6 @@
           <h2 class="section-title">Application Guide</h2>
           <p class="section-subtitle">Preview the candidate booklet on desktop, download a copy anytime, then continue to the application form.</p>
         </div>
-
         <div class="resources-grid resources-grid--single">
           <div class="resource-card guide-card reveal">
             <div class="resource-card-header">
@@ -194,30 +161,26 @@
               <h3 class="resource-title">Candidate Guide Booklet</h3>
               <p class="resource-desc">Everything you need to know about the Initiative Group VP positions: portfolios, responsibilities, and selection criteria.</p>
             </div>
-
             <div class="pdf-preview-box" id="pdf-preview-box">
               <div class="pdf-preview-header pdf-preview-desktop">
                 <span class="pdf-file-badge">PDF • Official Booklet</span>
                 <div class="pdf-preview-actions">
-                  <button type="button" class="pdf-fullscreen-btn js-pdf-modal-open" aria-haspopup="dialog" aria-controls="pdf-preview-modal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M8 21H5a2 2 0 0 1-2-2v-3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg><span>Expand preview</span></button>
-                  <a href="assets/application-guide.pdf" target="_blank" rel="noopener noreferrer" class="pdf-fullscreen-btn" title="Open PDF in a new tab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg><span>Open tab</span></a>
+                  <button type="button" class="pdf-fullscreen-btn js-pdf-modal-open" aria-haspopup="dialog" aria-controls="pdf-preview-modal"><span>Expand preview</span></button>
+                  <a href="assets/Application_Guide_IGVP.pdf%20(1).pdf" target="_blank" rel="noopener noreferrer" class="pdf-fullscreen-btn" title="Open PDF in a new tab"><span>Open tab</span></a>
                 </div>
               </div>
-
               <div class="pdf-embed-wrapper pdf-preview-desktop">
-                <object data="assets/application-guide.pdf#toolbar=1&navpanes=0&view=FitH" type="application/pdf" class="pdf-object" aria-label="Application Guide PDF Preview">
-                  <iframe src="assets/application-guide.pdf#toolbar=1&navpanes=0&view=FitH" class="pdf-iframe" title="Application Guide PDF Preview" loading="lazy"><p>Your browser does not support embedded PDFs. Please download the file below.</p></iframe>
+                <object data="assets/Application_Guide_IGVP.pdf%20(1).pdf#toolbar=1&amp;navpanes=0&amp;view=FitH" type="application/pdf" class="pdf-object" aria-label="Application Guide PDF Preview">
+                  <iframe src="assets/Application_Guide_IGVP.pdf%20(1).pdf#toolbar=1&amp;navpanes=0&amp;view=FitH" class="pdf-iframe" title="Application Guide PDF Preview" loading="lazy"><p>Your browser does not support embedded PDFs. Please download the file below.</p></iframe>
                 </object>
               </div>
-
               <div class="pdf-mobile-fallback">
                 <span class="pdf-file-badge">PDF • Official Booklet</span>
                 <p class="pdf-mobile-fallback-text">On phones, download the guide for the clearest reading experience. Desktop visitors can preview it inline above.</p>
               </div>
             </div>
-
             <div class="resource-card-actions">
-              <a href="assets/application-guide.pdf" download="AIESEC_Vavuniya_IGVP_Application_Guide.pdf" class="btn btn-primary btn-block"><svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg><span>Download PDF Guide</span></a>
+              <a href="assets/Application_Guide_IGVP.pdf%20(1).pdf" download="AIESEC_Vavuniya_IGVP_Application_Guide.pdf" class="btn btn-primary btn-block"><span>Download PDF Guide</span></a>
               <a href="#application-form" class="btn btn-outline btn-block js-application-link"><span>Continue to Application Form</span></a>
             </div>
           </div>
@@ -225,9 +188,6 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         5b. IGVP APPLICATION FORM (native on-site form → emailed via Web3Forms)
-         =================================================================== -->
     <section class="section application-form-section" id="application-form" aria-labelledby="application-form-heading">
       <div class="container">
         <div class="app-form-shell reveal">
@@ -237,70 +197,34 @@
             <p class="app-form-lead">Join the Management Body of AIESEC in Vavuniya as a Vice President of our Initiative Group for <strong>Term 27.28</strong>. We're looking for driven individuals passionate about youth leadership, global impact, and personal growth. Apply now to lead and shape the future with AIESEC!</p>
           </header>
 
-          <p class="app-form-prep-note">Submit on this page — no Google sign-in required. Fields marked <span class="req-mark">*</span> are required. Keep uploads within the size limits so email delivery succeeds.</p>
+          <p class="app-form-prep-note">Submit on this page — no Google sign-in required. Fields marked <span class="req-mark">*</span> are required. Upload documents to Google Drive and paste their share links below; no files are attached to the email.</p>
 
           <div class="native-form-card" id="native-form-card">
             <div class="native-form-header"><span>IGVP Application Form</span><small>AIESEC in Vavuniya · Term 27.28</small></div>
 
-            <form id="igvp-application-form" class="igvp-form" novalidate enctype="multipart/form-data">
-              <!-- Honeypot (bots fill this; humans leave empty) -->
+            <form id="igvp-application-form" class="igvp-form" novalidate>
               <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
               <div class="form-section">
                 <h3 class="form-section-title">Personal details</h3>
                 <div class="form-grid">
-                  <div class="form-field">
-                    <label for="applicant-email">Email <span class="req-mark" aria-hidden="true">*</span></label>
-                    <input type="email" id="applicant-email" name="email" required autocomplete="email" inputmode="email" placeholder="name@example.com" />
-                    <p class="field-error" id="error-email" hidden></p>
-                  </div>
-
-                  <div class="form-field">
-                    <label for="applicant-name">Name in Full <span class="req-mark" aria-hidden="true">*</span></label>
-                    <input type="text" id="applicant-name" name="name" required autocomplete="name" placeholder="As on your university records" />
-                    <p class="field-error" id="error-name" hidden></p>
-                  </div>
-
-                  <div class="form-field">
-                    <label for="applicant-reg">Registration Number <span class="req-mark" aria-hidden="true">*</span></label>
-                    <input type="text" id="applicant-reg" name="registration_number" required autocomplete="off" placeholder="e.g. 2020/CSC/001" />
-                    <p class="field-error" id="error-registration_number" hidden></p>
-                  </div>
-
-                  <div class="form-field">
-                    <label for="applicant-whatsapp">WhatsApp Number <span class="req-mark" aria-hidden="true">*</span></label>
-                    <input type="tel" id="applicant-whatsapp" name="whatsapp_number" required autocomplete="tel" inputmode="tel" placeholder="+94 7X XXX XXXX" />
-                    <p class="field-error" id="error-whatsapp_number" hidden></p>
-                  </div>
+                  <div class="form-field"><label for="applicant-email">Email <span class="req-mark" aria-hidden="true">*</span></label><input type="email" id="applicant-email" name="email" required autocomplete="email" inputmode="email" placeholder="name@example.com" /><p class="field-error" id="error-email" hidden></p></div>
+                  <div class="form-field"><label for="applicant-name">Name in Full <span class="req-mark" aria-hidden="true">*</span></label><input type="text" id="applicant-name" name="name" required autocomplete="name" placeholder="As on your university records" /><p class="field-error" id="error-name" hidden></p></div>
+                  <div class="form-field"><label for="applicant-reg">Registration Number <span class="req-mark" aria-hidden="true">*</span></label><input type="text" id="applicant-reg" name="registration_number" required autocomplete="off" placeholder="e.g. 2020/CSC/001" /><p class="field-error" id="error-registration_number" hidden></p></div>
+                  <div class="form-field"><label for="applicant-whatsapp">WhatsApp Number <span class="req-mark" aria-hidden="true">*</span></label><input type="tel" id="applicant-whatsapp" name="whatsapp_number" required autocomplete="tel" inputmode="tel" placeholder="+94 7X XXX XXXX" /><p class="field-error" id="error-whatsapp_number" hidden></p></div>
                 </div>
               </div>
 
               <div class="form-section">
                 <h3 class="form-section-title">Role &amp; commitment</h3>
-
                 <fieldset class="form-fieldset">
                   <legend>VP position <span class="req-mark" aria-hidden="true">*</span></legend>
                   <div class="radio-stack" role="radiogroup" aria-required="true">
-                    <label class="radio-option">
-                      <input type="radio" name="vp_position" value="IGVP oGV" required />
-                      <span>IGVP oGV</span>
-                    </label>
-                    <label class="radio-option">
-                      <input type="radio" name="vp_position" value="IGVP oGT" />
-                      <span>IGVP oGT</span>
-                    </label>
-                    <label class="radio-option">
-                      <input type="radio" name="vp_position" value="IGVP TM" />
-                      <span>IGVP TM</span>
-                    </label>
-                    <label class="radio-option">
-                      <input type="radio" name="vp_position" value="IGVP Mkt &amp; PR" />
-                      <span>IGVP Mkt &amp; PR</span>
-                    </label>
-                    <label class="radio-option">
-                      <input type="radio" name="vp_position" value="IGVP BD &amp; Finance" />
-                      <span>IGVP BD &amp; Finance</span>
-                    </label>
+                    <label class="radio-option"><input type="radio" name="vp_position" value="IGVP oGV" required /><span>IGVP oGV</span></label>
+                    <label class="radio-option"><input type="radio" name="vp_position" value="IGVP oGT" /><span>IGVP oGT</span></label>
+                    <label class="radio-option"><input type="radio" name="vp_position" value="IGVP TM" /><span>IGVP TM</span></label>
+                    <label class="radio-option"><input type="radio" name="vp_position" value="IGVP Mkt &amp; PR" /><span>IGVP Mkt &amp; PR</span></label>
+                    <label class="radio-option"><input type="radio" name="vp_position" value="IGVP BD &amp; Finance" /><span>IGVP BD &amp; Finance</span></label>
                   </div>
                   <p class="field-error" id="error-vp_position" hidden></p>
                 </fieldset>
@@ -319,68 +243,63 @@
 
               <div class="form-section">
                 <h3 class="form-section-title">Documents</h3>
-                <p class="form-section-note">Prepare your questionnaire from the <a href="#downloads-apply" class="js-guide-link">Application Guide</a>, then upload the files below. A role presentation is optional and used at interview.</p>
+                <p class="form-section-note">Upload each document to Google Drive, set <strong>General access</strong> to <strong>Anyone with the link</strong> with the <strong>Viewer</strong> role, and paste the complete sharing link below. Do not submit sign-in-only links or links requiring access approval.</p>
 
-                <div class="form-field file-field">
-                  <label for="applicant-questionnaire">Application Questionnaire PDF <span class="req-mark" aria-hidden="true">*</span></label>
-                  <div class="file-upload-row"><input type="file" id="applicant-questionnaire" name="questionnaire_pdf" accept=".pdf,application/pdf" required class="file-input" /><span class="file-upload-cta" aria-hidden="true">Choose file</span><span class="file-upload-name" data-empty="No file chosen">No file chosen</span></div>
-                  <p class="field-guidance">Using the <a href="#downloads-apply" class="js-guide-link">Application Guide</a>, complete the <strong>first 3 sections</strong>, and answer the <strong>Section 4</strong> questions for the IGVP position you are applying for (that position only).</p>
-                  <p class="field-hint">PDF only · max 2&nbsp;MB</p>
+                <div class="form-field drive-link-field">
+                  <label for="questionnaire-pdf-link">Application Questionnaire PDF <span class="req-mark" aria-hidden="true">*</span></label>
+                  <input type="url" id="questionnaire-pdf-link" name="questionnaire_pdf" required autocomplete="url" inputmode="url" placeholder="https://drive.google.com/file/d/.../view" class="drive-link-input" aria-describedby="hint-questionnaire_pdf error-questionnaire_pdf" />
+                  <p class="field-guidance">Using the Application Guide, complete the <strong>first 3 sections</strong> and answer the <strong>Section 4</strong> questions for the IGVP position you are applying for. Upload the completed questionnaire as PDF, then paste its share link. <strong>PDF only.</strong></p>
+                  <p class="field-hint" id="hint-questionnaire_pdf">Required · PDF · Anyone with the link — Viewer</p>
                   <p class="field-error" id="error-questionnaire_pdf" hidden></p>
                 </div>
 
-                <div class="form-field file-field">
-                  <label for="applicant-presentation">Powerpoint Presentation <span class="opt-mark">(optional)</span></label>
-                  <div class="file-upload-row"><input type="file" id="applicant-presentation" name="presentation" accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" class="file-input" /><span class="file-upload-cta" aria-hidden="true">Choose file</span><span class="file-upload-name" data-empty="No file chosen">No file chosen</span></div>
-                  <p class="field-guidance">Submit slides on your <strong>functional work / role-related content</strong> for this position. You will present this deck at interview.</p>
-                  <p class="field-hint">PPT or PPTX · max 5&nbsp;MB</p>
+                <div class="form-field drive-link-field">
+                  <label for="presentation-link">PowerPoint Presentation <span class="opt-mark">(optional)</span></label>
+                  <input type="url" id="presentation-link" name="presentation" autocomplete="url" inputmode="url" placeholder="https://drive.google.com/file/d/.../view" class="drive-link-input" aria-describedby="hint-presentation error-presentation" />
+                  <p class="field-guidance">Optional: submit slides containing your <strong>role-related functional work</strong>. You will present this deck at interview. Upload a PPT or PPTX and paste its share link.</p>
+                  <p class="field-hint" id="hint-presentation">Optional · PPT or PPTX · Anyone with the link — Viewer</p>
                   <p class="field-error" id="error-presentation" hidden></p>
                 </div>
 
-                <div class="form-field file-field">
-                  <label for="applicant-photo">Professional Photo <span class="req-mark" aria-hidden="true">*</span></label>
-                  <div class="file-upload-row"><input type="file" id="applicant-photo" name="professional_photo" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required class="file-input" /><span class="file-upload-cta" aria-hidden="true">Choose file</span><span class="file-upload-name" data-empty="No file chosen">No file chosen</span></div>
-                  <p class="field-hint">JPG, PNG, or WebP · max 2&nbsp;MB</p>
+                <div class="form-field drive-link-field">
+                  <label for="professional-photo-link">Professional Photo <span class="req-mark" aria-hidden="true">*</span></label>
+                  <input type="url" id="professional-photo-link" name="professional_photo" required autocomplete="url" inputmode="url" placeholder="https://drive.google.com/file/d/.../view" class="drive-link-input" aria-describedby="hint-professional_photo error-professional_photo" />
+                  <p class="field-guidance">Upload a clear professional photo in <strong>JPG, PNG, or WebP</strong> format to Google Drive and paste its share link.</p>
+                  <p class="field-hint" id="hint-professional_photo">Required · JPG, PNG, or WebP · Anyone with the link — Viewer</p>
                   <p class="field-error" id="error-professional_photo" hidden></p>
                 </div>
+
+                <p class="field-guidance"><strong>Privacy notice:</strong> Anyone with each submitted link may open the document. Only provide documents you consent to share with the AIESEC in Vavuniya recruitment team, and remove public link access after the application process if no longer needed.</p>
               </div>
 
               <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary btn-lg form-submit-btn" id="form-submit-btn"><span class="btn-label">Submit Application</span><span class="btn-loading" hidden>Sending…</span></button>
-              </div>
-
-              <p class="form-fallback-note">Having trouble with file uploads? <a href="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform" target="_blank" rel="noopener noreferrer" class="js-google-form-external">Use the optional Google Form fallback</a>.</p>
+              <div class="form-actions"><button type="submit" class="btn btn-primary btn-lg form-submit-btn" id="form-submit-btn"><span class="btn-label">Submit Application</span><span class="btn-loading" hidden>Sending…</span></button></div>
+              <p class="form-fallback-note">Having trouble with the form? <a href="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform" target="_blank" rel="noopener noreferrer" class="js-google-form-external">Use the optional Google Form fallback</a>.</p>
             </form>
 
             <div id="form-success-panel" class="form-success-panel" hidden>
               <div class="form-success-icon" aria-hidden="true">✓</div>
               <h3 class="form-success-title">Application submitted</h3>
-              <p class="form-success-text">Thank you. Your IGVP application for Term 27.28 has been emailed to the AIESEC in Vavuniya team. Watch your inbox for interview updates.</p>
+              <p class="form-success-text">Thank you. Your IGVP application details and Google Drive links have been emailed to the AIESEC in Vavuniya team. Watch your inbox for interview updates.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         6. TIMELINE SECTION - horizontal IGVP recruitment timeline
-         =================================================================== -->
     <section class="section timeline-section" id="timeline" aria-labelledby="timeline-heading">
       <div class="container">
         <div class="igvp-timeline reveal">
           <header class="igvp-timeline-header"><div class="igvp-timeline-mark" aria-hidden="true"><span class="igvp-sq igvp-sq--dark"></span><span class="igvp-sq igvp-sq--accent"></span></div><span class="igvp-timeline-vrule" aria-hidden="true"></span><div class="igvp-timeline-titles"><h2 id="timeline-heading" class="igvp-timeline-title">TIMELINE</h2><p class="igvp-timeline-subtitle">IGVP RECRUITMENT</p></div></header>
-
           <div class="igvp-timeline-scroll" role="region" aria-label="December recruitment milestones" tabindex="0">
             <div class="igvp-timeline-board">
               <div class="igvp-axis" aria-hidden="true"><span class="igvp-axis-seg igvp-axis-seg--1"></span><span class="igvp-axis-seg igvp-axis-seg--2"></span><span class="igvp-axis-seg igvp-axis-seg--3"></span><span class="igvp-axis-seg igvp-axis-seg--4"></span></div>
               <p class="igvp-month">DECEMBER</p>
               <ol class="igvp-timeline-nodes">
-                <li class="igvp-node igvp-node--up igvp-node--open" style="--node-color: #037EF3;"><span class="igvp-node-label">APPLICATION OPEN</span><span class="igvp-node-stem" aria-hidden="true"></span><span class="igvp-node-circle" aria-hidden="true"><span class="igvp-node-ring igvp-node-ring--bl"></span><span class="igvp-node-date">5</span></span><span class="visually-hidden">5 December - Application Open</span></li>
-                <li class="igvp-node igvp-node--down igvp-node--closed igvp-node--alt" style="--node-color: #037EF3;"><span class="igvp-node-circle" aria-hidden="true"><span class="igvp-node-ring igvp-node-ring--tl"></span><span class="igvp-node-date">11</span></span><span class="igvp-node-stem" aria-hidden="true"></span><span class="igvp-node-label">APPLICATION CLOSED</span><span class="visually-hidden">11 December - Application Closed</span></li>
-                <li class="igvp-node igvp-node--up igvp-node--interview" style="--node-color: #037EF3;"><span class="igvp-node-label">INTERVIEW</span><span class="igvp-node-stem" aria-hidden="true"></span><span class="igvp-node-circle" aria-hidden="true"><span class="igvp-node-ring igvp-node-ring--br"></span><span class="igvp-node-date igvp-node-date--sm">23&amp;24</span></span><span class="visually-hidden">23 and 24 December - Interview</span></li>
-                <li class="igvp-node igvp-node--down igvp-node--announce igvp-node--alt" style="--node-color: #037EF3;"><span class="igvp-node-circle" aria-hidden="true"><span class="igvp-node-ring igvp-node-ring--tr"></span><span class="igvp-node-date">25</span></span><span class="igvp-node-stem" aria-hidden="true"></span><span class="igvp-node-label igvp-node-label--accent">NEW MB ANNOUNCEMENT</span><span class="visually-hidden">25 December - New MB Announcement</span></li>
+                <li class="igvp-node igvp-node--up igvp-node--open" style="--node-color: #037EF3;"><span class="igvp-node-label">APPLICATION OPEN</span><span class="igvp-node-stem"></span><span class="igvp-node-circle"><span class="igvp-node-ring igvp-node-ring--bl"></span><span class="igvp-node-date">5</span></span></li>
+                <li class="igvp-node igvp-node--down igvp-node--closed igvp-node--alt" style="--node-color: #037EF3;"><span class="igvp-node-circle"><span class="igvp-node-ring igvp-node-ring--tl"></span><span class="igvp-node-date">11</span></span><span class="igvp-node-stem"></span><span class="igvp-node-label">APPLICATION CLOSED</span></li>
+                <li class="igvp-node igvp-node--up igvp-node--interview" style="--node-color: #037EF3;"><span class="igvp-node-label">INTERVIEW</span><span class="igvp-node-stem"></span><span class="igvp-node-circle"><span class="igvp-node-ring igvp-node-ring--br"></span><span class="igvp-node-date igvp-node-date--sm">23&amp;24</span></span></li>
+                <li class="igvp-node igvp-node--down igvp-node--announce igvp-node--alt" style="--node-color: #037EF3;"><span class="igvp-node-circle"><span class="igvp-node-ring igvp-node-ring--tr"></span><span class="igvp-node-date">25</span></span><span class="igvp-node-stem"></span><span class="igvp-node-label igvp-node-label--accent">NEW MB ANNOUNCEMENT</span></li>
               </ol>
             </div>
           </div>
@@ -388,20 +307,14 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         7. CONTACT - IGP / IGP Elect row + Management Board grid
-         =================================================================== -->
     <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-container">
         <header class="lcvp-header reveal"><span class="lcvp-rule" aria-hidden="true"></span><h2 id="contact-heading" class="lcvp-title">Contact Details</h2><span class="lcvp-rule" aria-hidden="true"></span></header>
-
         <ul class="lcvp-grid lcvp-grid--leaders" aria-label="IGP leadership">
           <li class="lcvp-card reveal"><div class="lcvp-portrait"><img src="assets/contact-6.jpg" alt="Sivaruban Thaksigan" width="182" height="182" loading="lazy" decoding="async" /></div><div class="lcvp-meta"><p class="lcvp-name">Sivaruban Thaksigan</p><p class="lcvp-role">IGP</p><a href="tel:+94750659944" class="lcvp-contact-link"><span>+94 75 065 9944</span></a><a href="mailto:sivarubanthaksigan@aiesec.net" class="lcvp-contact-link"><span>sivarubanthaksigan@aiesec.net</span></a></div></li>
           <li class="lcvp-card reveal"><div class="lcvp-portrait"><img src="assets/contact-3.jpg" alt="Hiruni Munasinghe" width="182" height="182" loading="lazy" decoding="async" /></div><div class="lcvp-meta"><p class="lcvp-name">Hiruni Munasinghe</p><p class="lcvp-role">IGP Elect</p><a href="tel:+94715667214" class="lcvp-contact-link"><span>+94 71 566 7214</span></a><a href="mailto:Hirunimunasighe@aiesec.net" class="lcvp-contact-link"><span>Hirunimunasighe@aiesec.net</span></a></div></li>
         </ul>
-
         <header class="lcvp-subheader reveal"><span class="lcvp-rule" aria-hidden="true"></span><h3 id="mb-heading" class="lcvp-subtitle">Management Board 26.27</h3><span class="lcvp-rule" aria-hidden="true"></span></header>
-
         <ul class="lcvp-grid lcvp-grid--mb" aria-labelledby="mb-heading">
           <li class="lcvp-card reveal"><div class="lcvp-portrait"><img src="assets/contact-1.jpg" alt="Mohamad Mushrif" width="182" height="182" loading="lazy" decoding="async" /></div><div class="lcvp-meta"><p class="lcvp-name">Mohamad Mushrif</p><p class="lcvp-role">IGVP-Fin and PD</p><a href="tel:+94716182361" class="lcvp-contact-link"><span>+94 71 618 2361</span></a><a href="mailto:mohamadmushrif@aiesec.net" class="lcvp-contact-link"><span>mohamadmushrif@aiesec.net</span></a></div></li>
           <li class="lcvp-card reveal"><div class="lcvp-portrait"><img src="assets/contact-2.jpg" alt="Sundaralingam Hari Kishore" width="182" height="182" loading="lazy" decoding="async" /></div><div class="lcvp-meta"><p class="lcvp-name">Sundaralingam Hari Kishore</p><p class="lcvp-role">IGVP-MKT</p><a href="tel:+94765344378" class="lcvp-contact-link"><span>+94 76 534 4378</span></a><a href="mailto:kishoresh@aiesec.net" class="lcvp-contact-link"><span>kishoresh@aiesec.net</span></a></div></li>
@@ -409,40 +322,26 @@
           <li class="lcvp-card reveal"><div class="lcvp-portrait"><img src="assets/contact-5.jpg" alt="Udari Nethmini" width="182" height="182" loading="lazy" decoding="async" /></div><div class="lcvp-meta"><p class="lcvp-name">Udari Nethmini</p><p class="lcvp-role">IGVP-PM</p><a href="tel:+94772271306" class="lcvp-contact-link"><span>+94 77 227 1306</span></a><a href="mailto:udarinethmini@aiesec.net" class="lcvp-contact-link"><span>udarinethmini@aiesec.net</span></a></div></li>
           <li class="lcvp-card reveal"><div class="lcvp-portrait"><img src="assets/contact-3.jpg" alt="Hiruni Munasinghe" width="182" height="182" loading="lazy" decoding="async" /></div><div class="lcvp-meta"><p class="lcvp-name">Hiruni Munasinghe</p><p class="lcvp-role">IGVP-oGT</p><a href="tel:+94715667214" class="lcvp-contact-link"><span>+94 71 566 7214</span></a><a href="mailto:Hirunimunasighe@aiesec.net" class="lcvp-contact-link"><span>Hirunimunasighe@aiesec.net</span></a></div></li>
         </ul>
-
         <div class="contact-cta reveal"><a href="#application-form" class="btn btn-primary js-application-link"><span>Apply Now</span></a></div>
       </div>
     </section>
   </main>
 
-  <!-- ===================================================================
-       FOOTER
-       =================================================================== -->
   <footer class="site-footer">
-    <div class="container footer-container">
-      <div class="footer-brand"><p class="footer-wordmark"><span class="brand-name">AIESEC</span><span class="brand-local"> in Vavuniya</span></p><p class="footer-tagline">Empowering young leaders to explore and develop their leadership potential.</p></div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-bottom-container"><p class="copyright-text">&copy; 2026 AIESEC in Vavuniya. All rights reserved.</p><a href="#hero" class="back-to-top" aria-label="Back to top"><span>Back to Top</span> &uarr;</a></div>
-    </div>
+    <div class="container footer-container"><div class="footer-brand"><p class="footer-wordmark"><span class="brand-name">AIESEC</span><span class="brand-local"> in Vavuniya</span></p><p class="footer-tagline">Empowering young leaders to explore and develop their leadership potential.</p></div></div>
+    <div class="footer-bottom"><div class="container footer-bottom-container"><p class="copyright-text">&copy; 2026 AIESEC in Vavuniya. All rights reserved.</p><a href="#hero" class="back-to-top" aria-label="Back to top"><span>Back to Top</span> &uarr;</a></div></div>
   </footer>
 
-  <!-- Mobile sticky Apply CTA (shown after scroll; hidden near footer) -->
-  <div class="mobile-sticky-apply" id="mobile-sticky-apply" hidden>
-    <a href="#application-form" class="btn btn-primary js-application-link mobile-sticky-apply-btn" id="mobile-sticky-apply-btn"><span>Apply Now</span><svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
-  </div>
+  <div class="mobile-sticky-apply" id="mobile-sticky-apply" hidden><a href="#application-form" class="btn btn-primary js-application-link mobile-sticky-apply-btn" id="mobile-sticky-apply-btn"><span>Apply Now</span></a></div>
 
-  <!-- Desktop PDF preview modal -->
   <div id="pdf-preview-modal" class="pdf-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
     <div class="pdf-modal-backdrop js-pdf-modal-close" tabindex="-1"></div>
     <div class="pdf-modal-panel">
-      <header class="pdf-modal-header"><div><p class="pdf-modal-kicker">Application Guide</p><h2 id="pdf-modal-title" class="pdf-modal-title">Candidate Guide Booklet</h2></div><div class="pdf-modal-header-actions"><a href="assets/application-guide.pdf" download="AIESEC_Vavuniya_IGVP_Application_Guide.pdf" class="btn btn-secondary btn-sm">Download</a><button type="button" class="pdf-modal-close js-pdf-modal-close" aria-label="Close PDF preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div></header>
-      <div class="pdf-modal-body"><object data="assets/application-guide.pdf#toolbar=1&navpanes=0&view=FitH" type="application/pdf" class="pdf-modal-object" aria-label="Application Guide PDF fullscreen preview"><iframe src="assets/application-guide.pdf#toolbar=1&navpanes=0&view=FitH" class="pdf-modal-iframe" title="Application Guide PDF fullscreen preview"></iframe></object></div>
+      <header class="pdf-modal-header"><div><p class="pdf-modal-kicker">Application Guide</p><h2 id="pdf-modal-title" class="pdf-modal-title">Candidate Guide Booklet</h2></div><div class="pdf-modal-header-actions"><a href="assets/Application_Guide_IGVP.pdf%20(1).pdf" download="AIESEC_Vavuniya_IGVP_Application_Guide.pdf" class="btn btn-secondary btn-sm">Download</a><button type="button" class="pdf-modal-close js-pdf-modal-close" aria-label="Close PDF preview">×</button></div></header>
+      <div class="pdf-modal-body"><object data="assets/Application_Guide_IGVP.pdf%20(1).pdf#toolbar=1&amp;navpanes=0&amp;view=FitH" type="application/pdf" class="pdf-modal-object" aria-label="Application Guide PDF fullscreen preview"><iframe src="assets/Application_Guide_IGVP.pdf%20(1).pdf#toolbar=1&amp;navpanes=0&amp;view=FitH" class="pdf-modal-iframe" title="Application Guide PDF fullscreen preview"></iframe></object></div>
     </div>
   </div>
 
-  <!-- Main JavaScript Script -->
   <script src="script.js"></script>
 </body>
 </html>
