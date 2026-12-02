@@ -14,8 +14,7 @@ const CONFIG = {
   // Get a free key at https://web3forms.com — create an Access Key with the
   // inbox that should receive applications. Submissions are emailed to that
   // address automatically (the email you use when creating the key).
-  // Replace the placeholder below before going live:
-  web3formsAccessKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  web3formsAccessKey: "e989084c-b8dd-42eb-bbec-f1d70acf74c7",
 
   // Hint only (for operators): responses go to the email tied to the access key above.
   formRecipientHint: "Responses are emailed to the address used when creating the Web3Forms access key.",
@@ -227,7 +226,7 @@ function initApplicationForm() {
     if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
       setFormStatus(
         statusEl,
-        "Form email delivery is not configured yet. Set CONFIG.web3formsAccessKey in script.js (get a free key at https://web3forms.com). You can use the optional Google Form fallback link below in the meantime.",
+        "Form email delivery is not configured yet. Set CONFIG.web3formsAccessKey in script.js (get a free key at https://web3forms.com). You can use the optional Google Form fallback link below.",
         "error"
       );
       return;
