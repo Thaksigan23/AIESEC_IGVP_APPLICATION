@@ -2343,6 +2343,14 @@ body.pdf-modal-open {
   transform-origin: center center;
 }
 
+/* Hiruni (contact-3): white-bg cut-out — cover square, trim headroom, no zoom. */
+.lcvp-portrait--hiruni img {
+  object-fit: cover;
+  object-position: center 28%;
+  transform: none;
+  transform-origin: center center;
+}
+
 .lcvp-meta {
   display: flex;
   flex-direction: column;
