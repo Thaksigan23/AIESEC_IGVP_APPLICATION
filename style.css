@@ -2351,6 +2351,30 @@ body.pdf-modal-open {
   transform-origin: center center;
 }
 
+/* Mushrif (contact-1): white-bg waist-up cut-out — trim headroom, keep face. */
+.lcvp-portrait--mushrif img {
+  object-fit: cover;
+  object-position: center 26%;
+  transform: none;
+  transform-origin: center center;
+}
+
+/* Kishore (contact-2): white-bg cut-out — head near top, light downward bias. */
+.lcvp-portrait--kishore img {
+  object-fit: cover;
+  object-position: center 22%;
+  transform: none;
+  transform-origin: center center;
+}
+
+/* Udari (contact-5): white-bg cut-out — cover square, trim headroom, no zoom. */
+.lcvp-portrait--udari img {
+  object-fit: cover;
+  object-position: center 24%;
+  transform: none;
+  transform-origin: center center;
+}
+
 .lcvp-meta {
   display: flex;
   flex-direction: column;
