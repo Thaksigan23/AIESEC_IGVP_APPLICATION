@@ -2375,6 +2375,14 @@ body.pdf-modal-open {
   transform-origin: center center;
 }
 
+/* Thaksigan (contact-6): white-bg waist-up cut-out — trim headroom, keep face. */
+.lcvp-portrait--thaksigan img {
+  object-fit: cover;
+  object-position: center 30%;
+  transform: none;
+  transform-origin: center center;
+}
+
 .lcvp-meta {
   display: flex;
   flex-direction: column;
