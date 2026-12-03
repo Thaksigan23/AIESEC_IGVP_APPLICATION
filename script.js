@@ -102,7 +102,9 @@ function convertUploadFieldToDriveLink(field, config) {
   input.required = config.required;
   input.autocomplete = "url";
   input.inputMode = "url";
-  input.placeholder = "https://drive.google.com/file/d/.../view";
+  input.placeholder = config.required
+    ? "Paste Google Drive share link"
+    : "Paste Google Drive share link (optional)";
   input.className = "drive-link-input";
   input.setAttribute("aria-describedby", `${config.errorId} ${config.hintId}`);
   const row = field.querySelector(".file-upload-row");
@@ -120,7 +122,7 @@ function convertUploadFieldToDriveLink(field, config) {
       : "Optional. Paste a Google Drive sharing link and set General access to Anyone with the link — Viewer. Leave blank if you are not submitting a presentation.";
   }
   const guidance = field.querySelector(".field-guidance");
-  if (guidance) guidance.textContent = config.guidance;
+  if (guidance) guidance.innerHTML = config.guidance;
   const label = field.querySelector("label");
   if (label) label.htmlFor = input.id;
   field.classList.remove("file-field");
@@ -133,15 +135,15 @@ function initApplicationForm() {
   const docs = [
     {
       name: "questionnaire_pdf", errorId: "error-questionnaire_pdf", hintId: "hint-questionnaire_pdf", required: true,
-      guidance: "Upload your completed questionnaire PDF to Google Drive, then paste its sharing link here. Use the Application Guide to complete the first 3 sections and the Section 4 questions for the IGVP position you selected."
+      guidance: 'From the <a href="#downloads-apply" class="js-guide-link">IGVP Application Guide</a>, complete the <strong>first 3 sections</strong>, then answer only the <strong>Section 4</strong> questions for the IGVP position you selected above. Upload the finished PDF to Drive and paste its share link. <strong>PDF only.</strong>'
     },
     {
       name: "presentation", errorId: "error-presentation", hintId: "hint-presentation", required: false,
-      guidance: "Optional: upload your role-related work/presentation as a PPT or PPTX to Google Drive, then paste its sharing link. You will present this deck at interview."
+      guidance: "Optional: upload slides on your <strong>role-related functional work</strong> (PPT or PPTX) to Drive, then paste the share link. You will present this deck at interview."
     },
     {
       name: "professional_photo", errorId: "error-professional_photo", hintId: "hint-professional_photo", required: true,
-      guidance: "Upload a professional JPG, PNG, or WebP photo to Google Drive, then paste its sharing link here."
+      guidance: "Upload a clear professional photo (<strong>JPG, PNG, or WebP</strong>) to Google Drive and paste its share link."
     }
   ];
   docs.forEach((doc) => {
@@ -149,11 +151,11 @@ function initApplicationForm() {
     if (field) convertUploadFieldToDriveLink(field, doc);
   });
   const prep = document.querySelector(".app-form-prep-note");
-  if (prep) prep.innerHTML = 'Submit on this page — no Google sign-in required. Fields marked <span class="req-mark">*</span> are required. Upload documents to Google Drive and paste their sharing links below; no files are attached to the email.';
+  if (prep) prep.innerHTML = 'Submit on this page — no Google sign-in required. Fields marked <span class="req-mark">*</span> are required. Upload documents to Google Drive and paste their share links below; no files are attached to the email.';
   const docsNote = form.querySelector(".form-section-note");
-  if (docsNote) docsNote.innerHTML = 'Upload the required documents to Google Drive, then paste a separate sharing link for each below. For every submitted file, set <strong>General access</strong> to <strong>Anyone with the link</strong> and role to <strong>Viewer</strong>. Do not paste links that require a sign-in or request for access. Only share the submitted documents, and remove public link access after the application process.';
+  if (docsNote) docsNote.innerHTML = 'Complete the questionnaire from the <a href="#downloads-apply" class="js-guide-link">IGVP Application Guide (PDF)</a>, upload each file to Google Drive, set <strong>General access</strong> to <strong>Anyone with the link</strong> → <strong>Viewer</strong>, then paste the share links below. The presentation is optional and used at interview.';
   const fallbackNote = form.querySelector(".form-fallback-note");
-  if (fallbackNote) fallbackNote.innerHTML = 'Having trouble with the form? <a href="' + CONFIG.googleFormUrl + '" target="_blank" rel="noopener noreferrer" class="js-google-form-external">Use the optional Google Form fallback</a>.';
+  if (fallbackNote) fallbackNote.innerHTML = 'Prefer another way to apply? <a href="' + CONFIG.googleFormUrl + '" target="_blank" rel="noopener noreferrer" class="js-google-form-external">Open the Google Form backup (new tab)</a>.';
 
   const submitBtn = document.getElementById("form-submit-btn");
   const statusEl = document.getElementById("form-status");
