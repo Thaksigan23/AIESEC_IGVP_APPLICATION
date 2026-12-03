@@ -90,6 +90,23 @@ function initMobileNavigation() {
   });
 }
 
+const DRIVE_LINK_ICON_SVG =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07L10.7 6.24"/><path d="M14 11a5 5 0 0 0-7.54-.54L4.54 12.38a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+
+function buildDriveLinkControl(input) {
+  const control = document.createElement("div");
+  control.className = "drive-link-control";
+  const icon = document.createElement("span");
+  icon.className = "drive-link-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = DRIVE_LINK_ICON_SVG;
+  const chip = document.createElement("span");
+  chip.className = "drive-link-chip";
+  chip.textContent = "Drive link";
+  control.append(icon, input, chip);
+  return control;
+}
+
 // Replace the original attachment controls with simple share-link inputs. The
 // browser never uploads the actual documents; Web3Forms receives only URLs.
 function convertUploadFieldToDriveLink(field, config) {
@@ -102,17 +119,15 @@ function convertUploadFieldToDriveLink(field, config) {
   input.required = config.required;
   input.autocomplete = "url";
   input.inputMode = "url";
-  input.placeholder = config.required
-    ? "Paste Google Drive share link"
-    : "Paste Google Drive share link (optional)";
+  input.placeholder = config.placeholder;
   input.className = "drive-link-input";
   input.setAttribute("aria-describedby", `${config.errorId} ${config.hintId}`);
+  const control = buildDriveLinkControl(input);
   const row = field.querySelector(".file-upload-row");
   if (row) {
-    row.className = "drive-link-row";
-    row.replaceChildren(input);
+    row.replaceWith(control);
   } else {
-    oldInput.replaceWith(input);
+    oldInput.replaceWith(control);
   }
   const hint = field.querySelector(".field-hint");
   if (hint) {
@@ -135,14 +150,17 @@ function initApplicationForm() {
   const docs = [
     {
       name: "questionnaire_pdf", errorId: "error-questionnaire_pdf", hintId: "hint-questionnaire_pdf", required: true,
+      placeholder: "Drive share link · questionnaire PDF",
       guidance: 'From the <a href="#downloads-apply" class="js-guide-link">IGVP Application Guide</a>, complete the <strong>first 3 sections</strong>, then answer only the <strong>Section 4</strong> questions for the IGVP position you selected above. Upload the finished PDF to Drive and paste its share link. <strong>PDF only.</strong>'
     },
     {
       name: "presentation", errorId: "error-presentation", hintId: "hint-presentation", required: false,
+      placeholder: "Optional · Drive link to your PPT/PPTX",
       guidance: "Optional: upload slides on your <strong>role-related functional work</strong> (PPT or PPTX) to Drive, then paste the share link. You will present this deck at interview."
     },
     {
       name: "professional_photo", errorId: "error-professional_photo", hintId: "hint-professional_photo", required: true,
+      placeholder: "Drive share link · professional photo",
       guidance: "Upload a clear professional photo (<strong>JPG, PNG, or WebP</strong>) to Google Drive and paste its share link."
     }
   ];

@@ -253,7 +253,13 @@
 
                 <div class="form-field drive-link-field">
                   <label for="questionnaire-pdf-link">Application Questionnaire PDF <span class="req-mark" aria-hidden="true">*</span></label>
-                  <input type="url" id="questionnaire-pdf-link" name="questionnaire_pdf" required autocomplete="url" inputmode="url" placeholder="Paste Google Drive share link" class="drive-link-input" aria-describedby="hint-questionnaire_pdf error-questionnaire_pdf" />
+                  <div class="drive-link-control">
+                    <span class="drive-link-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07L10.7 6.24"/><path d="M14 11a5 5 0 0 0-7.54-.54L4.54 12.38a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </span>
+                    <input type="url" id="questionnaire-pdf-link" name="questionnaire_pdf" required autocomplete="url" inputmode="url" placeholder="Drive share link · questionnaire PDF" class="drive-link-input" aria-describedby="hint-questionnaire_pdf error-questionnaire_pdf" />
+                    <span class="drive-link-chip">Drive link</span>
+                  </div>
                   <p class="field-guidance">
                     From the <a href="#downloads-apply" class="js-guide-link">IGVP Application Guide</a>,
                     complete the <strong>first 3 sections</strong>, then answer only the
@@ -266,7 +272,13 @@
 
                 <div class="form-field drive-link-field">
                   <label for="presentation-link">PowerPoint Presentation <span class="opt-mark">(optional)</span></label>
-                  <input type="url" id="presentation-link" name="presentation" autocomplete="url" inputmode="url" placeholder="Paste Google Drive share link (optional)" class="drive-link-input" aria-describedby="hint-presentation error-presentation" />
+                  <div class="drive-link-control">
+                    <span class="drive-link-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07L10.7 6.24"/><path d="M14 11a5 5 0 0 0-7.54-.54L4.54 12.38a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </span>
+                    <input type="url" id="presentation-link" name="presentation" autocomplete="url" inputmode="url" placeholder="Optional · Drive link to your PPT/PPTX" class="drive-link-input" aria-describedby="hint-presentation error-presentation" />
+                    <span class="drive-link-chip">Drive link</span>
+                  </div>
                   <p class="field-guidance">Optional: upload slides on your <strong>role-related functional work</strong> (PPT or PPTX) to Drive, then paste the share link. You will present this deck at interview.</p>
                   <p class="field-hint" id="hint-presentation">Optional · PPT or PPTX · Anyone with the link — Viewer</p>
                   <p class="field-error" id="error-presentation" hidden></p>
@@ -274,7 +286,13 @@
 
                 <div class="form-field drive-link-field">
                   <label for="professional-photo-link">Professional Photo <span class="req-mark" aria-hidden="true">*</span></label>
-                  <input type="url" id="professional-photo-link" name="professional_photo" required autocomplete="url" inputmode="url" placeholder="Paste Google Drive share link" class="drive-link-input" aria-describedby="hint-professional_photo error-professional_photo" />
+                  <div class="drive-link-control">
+                    <span class="drive-link-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07L10.7 6.24"/><path d="M14 11a5 5 0 0 0-7.54-.54L4.54 12.38a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    </span>
+                    <input type="url" id="professional-photo-link" name="professional_photo" required autocomplete="url" inputmode="url" placeholder="Drive share link · professional photo" class="drive-link-input" aria-describedby="hint-professional_photo error-professional_photo" />
+                    <span class="drive-link-chip">Drive link</span>
+                  </div>
                   <p class="field-guidance">Upload a clear professional photo (<strong>JPG, PNG, or WebP</strong>) to Google Drive and paste its share link.</p>
                   <p class="field-hint" id="hint-professional_photo">Required · JPG, PNG, or WebP · Anyone with the link — Viewer</p>
                   <p class="field-error" id="error-professional_photo" hidden></p>
