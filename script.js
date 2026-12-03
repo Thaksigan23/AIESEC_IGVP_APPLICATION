@@ -4,7 +4,6 @@ const CONFIG = {
   // Public-facing Web3Forms key. Rotate it in Web3Forms if it has been abused.
   web3formsAccessKey: "e989084c-b8dd-42eb-bbec-f1d70acf74c7",
   formRecipientHint: "Responses are emailed to the address used when creating the Web3Forms access key.",
-  googleFormUrl: "https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform",
   deadlineDate: "2026-12-11T23:59:59+05:30",
   deadlineLabel: "11 December 2026 at 23:59 (SLST / UTC+5:30)"
 };
@@ -26,11 +25,6 @@ function initApplicationLinks() {
     link.href = CONFIG.applicationFormUrl;
     link.removeAttribute("target");
     link.removeAttribute("rel");
-  });
-  document.querySelectorAll(".js-google-form-external").forEach((link) => {
-    link.href = CONFIG.googleFormUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
   });
   const deadlineLabel = document.getElementById("deadline-label-text");
   if (deadlineLabel) deadlineLabel.textContent = CONFIG.deadlineLabel;
@@ -172,8 +166,6 @@ function initApplicationForm() {
   if (prep) prep.innerHTML = 'Submit on this page — no Google sign-in required. Fields marked <span class="req-mark">*</span> are required. Upload documents to Google Drive and paste their share links below; no files are attached to the email.';
   const docsNote = form.querySelector(".form-section-note");
   if (docsNote) docsNote.innerHTML = 'Complete the questionnaire from the <a href="#downloads-apply" class="js-guide-link">IGVP Application Guide (PDF)</a>, upload each file to Google Drive, set <strong>General access</strong> to <strong>Anyone with the link</strong> → <strong>Viewer</strong>, then paste the share links below. The presentation is optional and used at interview.';
-  const fallbackNote = form.querySelector(".form-fallback-note");
-  if (fallbackNote) fallbackNote.innerHTML = 'Prefer another way to apply? <a href="' + CONFIG.googleFormUrl + '" target="_blank" rel="noopener noreferrer" class="js-google-form-external">Open the Google Form backup (new tab)</a>.';
 
   const submitBtn = document.getElementById("form-submit-btn");
   const statusEl = document.getElementById("form-status");
@@ -196,7 +188,7 @@ function initApplicationForm() {
     }
     const accessKey = (CONFIG.web3formsAccessKey || "").trim();
     if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
-      setFormStatus(statusEl, "Email delivery is not configured. Please use the Google Form fallback.", "error");
+      setFormStatus(statusEl, "Email delivery is not configured. Please try again later.", "error");
       return;
     }
     isSubmitting = true;
@@ -215,7 +207,7 @@ function initApplicationForm() {
       setFormStatus(statusEl, "", null);
       successPanel?.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (error) {
-      setFormStatus(statusEl, error?.message || "Something went wrong while sending. Please try again or use the Google Form fallback.", "error");
+      setFormStatus(statusEl, error?.message || "Something went wrong while sending. Please try again.", "error");
     } finally {
       isSubmitting = false;
       setSubmittingUI(false, submitBtn, btnLabel, btnLoading);

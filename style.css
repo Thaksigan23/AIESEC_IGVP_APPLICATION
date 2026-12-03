@@ -1760,21 +1760,6 @@ body.pdf-modal-open {
   border: 1px solid #C3E6CB;
 }
 
-.form-fallback-note {
-  margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: var(--color-text-muted);
-  text-align: center;
-}
-
-.form-fallback-note a {
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 .form-success-panel {
   padding: 2.75rem 1.5rem;
   text-align: center;
