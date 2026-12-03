@@ -243,28 +243,39 @@
 
               <div class="form-section">
                 <h3 class="form-section-title">Documents</h3>
-                <p class="form-section-note">Upload each document to Google Drive, set <strong>General access</strong> to <strong>Anyone with the link</strong> with the <strong>Viewer</strong> role, and paste the complete sharing link below. Do not submit sign-in-only links or links requiring access approval.</p>
+                <p class="form-section-note">
+                  Complete the questionnaire from the
+                  <a href="#downloads-apply" class="js-guide-link">IGVP Application Guide (PDF)</a>,
+                  upload each file to Google Drive, set <strong>General access</strong> to
+                  <strong>Anyone with the link</strong> → <strong>Viewer</strong>, then paste the share links below.
+                  The presentation is optional and used at interview.
+                </p>
 
                 <div class="form-field drive-link-field">
                   <label for="questionnaire-pdf-link">Application Questionnaire PDF <span class="req-mark" aria-hidden="true">*</span></label>
-                  <input type="url" id="questionnaire-pdf-link" name="questionnaire_pdf" required autocomplete="url" inputmode="url" placeholder="https://drive.google.com/file/d/.../view" class="drive-link-input" aria-describedby="hint-questionnaire_pdf error-questionnaire_pdf" />
-                  <p class="field-guidance">Using the Application Guide, complete the <strong>first 3 sections</strong> and answer the <strong>Section 4</strong> questions for the IGVP position you are applying for. Upload the completed questionnaire as PDF, then paste its share link. <strong>PDF only.</strong></p>
+                  <input type="url" id="questionnaire-pdf-link" name="questionnaire_pdf" required autocomplete="url" inputmode="url" placeholder="Paste Google Drive share link" class="drive-link-input" aria-describedby="hint-questionnaire_pdf error-questionnaire_pdf" />
+                  <p class="field-guidance">
+                    From the <a href="#downloads-apply" class="js-guide-link">IGVP Application Guide</a>,
+                    complete the <strong>first 3 sections</strong>, then answer only the
+                    <strong>Section 4</strong> questions for the IGVP position you selected above.
+                    Upload the finished PDF to Drive and paste its share link. <strong>PDF only.</strong>
+                  </p>
                   <p class="field-hint" id="hint-questionnaire_pdf">Required · PDF · Anyone with the link — Viewer</p>
                   <p class="field-error" id="error-questionnaire_pdf" hidden></p>
                 </div>
 
                 <div class="form-field drive-link-field">
                   <label for="presentation-link">PowerPoint Presentation <span class="opt-mark">(optional)</span></label>
-                  <input type="url" id="presentation-link" name="presentation" autocomplete="url" inputmode="url" placeholder="https://drive.google.com/file/d/.../view" class="drive-link-input" aria-describedby="hint-presentation error-presentation" />
-                  <p class="field-guidance">Optional: submit slides containing your <strong>role-related functional work</strong>. You will present this deck at interview. Upload a PPT or PPTX and paste its share link.</p>
+                  <input type="url" id="presentation-link" name="presentation" autocomplete="url" inputmode="url" placeholder="Paste Google Drive share link (optional)" class="drive-link-input" aria-describedby="hint-presentation error-presentation" />
+                  <p class="field-guidance">Optional: upload slides on your <strong>role-related functional work</strong> (PPT or PPTX) to Drive, then paste the share link. You will present this deck at interview.</p>
                   <p class="field-hint" id="hint-presentation">Optional · PPT or PPTX · Anyone with the link — Viewer</p>
                   <p class="field-error" id="error-presentation" hidden></p>
                 </div>
 
                 <div class="form-field drive-link-field">
                   <label for="professional-photo-link">Professional Photo <span class="req-mark" aria-hidden="true">*</span></label>
-                  <input type="url" id="professional-photo-link" name="professional_photo" required autocomplete="url" inputmode="url" placeholder="https://drive.google.com/file/d/.../view" class="drive-link-input" aria-describedby="hint-professional_photo error-professional_photo" />
-                  <p class="field-guidance">Upload a clear professional photo in <strong>JPG, PNG, or WebP</strong> format to Google Drive and paste its share link.</p>
+                  <input type="url" id="professional-photo-link" name="professional_photo" required autocomplete="url" inputmode="url" placeholder="Paste Google Drive share link" class="drive-link-input" aria-describedby="hint-professional_photo error-professional_photo" />
+                  <p class="field-guidance">Upload a clear professional photo (<strong>JPG, PNG, or WebP</strong>) to Google Drive and paste its share link.</p>
                   <p class="field-hint" id="hint-professional_photo">Required · JPG, PNG, or WebP · Anyone with the link — Viewer</p>
                   <p class="field-error" id="error-professional_photo" hidden></p>
                 </div>
@@ -274,7 +285,7 @@
 
               <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
               <div class="form-actions"><button type="submit" class="btn btn-primary btn-lg form-submit-btn" id="form-submit-btn"><span class="btn-label">Submit Application</span><span class="btn-loading" hidden>Sending…</span></button></div>
-              <p class="form-fallback-note">Having trouble with the form? <a href="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform" target="_blank" rel="noopener noreferrer" class="js-google-form-external">Use the optional Google Form fallback</a>.</p>
+              <p class="form-fallback-note">Prefer another way to apply? <a href="https://docs.google.com/forms/d/1UfAOKVasAlMookQJKndl8PrJrRXgpvBYgZby5Z9xiQc/viewform" target="_blank" rel="noopener noreferrer" class="js-google-form-external">Open the Google Form backup (new tab)</a>.</p>
             </form>
 
             <div id="form-success-panel" class="form-success-panel" hidden>
